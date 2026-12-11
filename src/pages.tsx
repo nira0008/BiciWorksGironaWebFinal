@@ -11,7 +11,7 @@ function Newsletter() {
   const [sent, setSent] = useState(false);
   const submit = (event: FormEvent) => { event.preventDefault(); setSent(true); };
   return (
-    <section className="border-y border-[rgba(20,20,20,.15)] bg-white">
+    <section className="border-y border-black/10 bg-white">
       <div className="site-pad mx-auto grid max-w-[1600px] gap-7 py-12 md:grid-cols-2 md:items-end md:py-16">
         <div>
           <p className="eyebrow">Community / Girona</p>
@@ -36,7 +36,7 @@ function Contact() {
           <div><p className="eyebrow">Contact / Location</p><h2 className="mt-4 text-4xl tracking-[-0.045em] md:text-6xl">Visit the workshop</h2></div>
           <span className="hidden font-mono text-[10px] uppercase tracking-[.14em] text-[#777] md:block">Girona old town</span>
         </div>
-        <div className="overflow-hidden border border-[rgba(20,20,20,.15)] bg-white lg:grid lg:grid-cols-2">
+        <div className="overflow-hidden rounded-[4px] border border-black/10 bg-white lg:grid lg:grid-cols-2">
           <div className="min-h-[340px] bg-[#deddd8] lg:min-h-[540px]">
             <iframe title="Map to BiciWorks Girona" className="h-full min-h-[340px] w-full grayscale-[85%] lg:min-h-[540px]" src="https://maps.google.com/maps?q=Carrer%20Gaspar%20i%20Casal%2C%202%2C%2017001%20Girona&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" />
           </div>
@@ -64,19 +64,19 @@ function Contact() {
 export function HomePage() {
   return (
     <>
-      <section className="relative mt-[72px] min-h-[85svh] overflow-hidden border-b border-[rgba(20,20,20,.15)] bg-[#deddd8]">
+      <section className="relative mt-[72px] min-h-[calc(100svh-72px)] overflow-hidden bg-[#1b1b1b]">
         <img className="absolute inset-0 h-full w-full object-cover object-center" src="/images/biciworks-argonaut-27.jpg" alt="Mechanic working on an Argonaut gravel bike in the BiciWorks workshop" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(247,246,242,.36)_0%,rgba(247,246,242,.14)_35%,rgba(247,246,242,0)_55%)]" />
-        <div className="site-pad relative mx-auto flex min-h-[85svh] max-w-[1600px] flex-col justify-end pb-9 pt-24 text-[#141414] md:pb-12">
-          <p className="eyebrow mb-5 text-black/65">Girona, Catalonia <span className="ml-3 text-[#9a6a23]">41.9794° N</span></p>
-          <h1 className="max-w-[720px] text-[clamp(3.25rem,6.5vw,7rem)] font-medium leading-[.9] tracking-[-0.06em]">Bike workshop<br />in Girona.</h1>
-          <div className="mt-7 flex max-w-3xl flex-col gap-6 border-t border-black/30 pt-5 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-lg text-sm leading-6 text-black/75 md:text-base">Custom builds, service, and tuning. From quick fixes to full rebuilds, we keep Girona riding.</p>
-            <a href="#contact" className="button-dark shrink-0">Contact the workshop <span>↘</span></a>
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,.7)_0%,rgba(10,10,10,.42)_30%,rgba(10,10,10,0)_58%)]" />
+        <div className="site-pad relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1600px] flex-col justify-end pb-10 pt-24 text-white md:pb-16">
+          <p className="eyebrow mb-auto text-white/65">Girona, Catalonia <span className="ml-3 text-[#e09f3e]">41.9794° N</span></p>
+          <h1 className="max-w-[850px] text-[clamp(3.5rem,8vw,8.5rem)] font-medium leading-[.88] tracking-[-0.065em]">Bike workshop<br />in Girona.</h1>
+          <div className="mt-8 flex max-w-3xl flex-col gap-7 border-t border-white/30 pt-6 md:flex-row md:items-end md:justify-between">
+            <p className="max-w-lg text-base leading-7 text-white/80 md:text-lg">Custom builds, service, and tuning. From quick fixes to full rebuilds, we keep Girona riding.</p>
+            <a href="#contact" className="button-light shrink-0">Contact the workshop <span>↘</span></a>
           </div>
         </div>
       </section>
-      <section className="site-pad border-b border-[rgba(20,20,20,.15)] bg-[#f7f6f2]">
+      <section className="site-pad border-b border-black/10 bg-[#f7f6f2]">
         <div className="mx-auto max-w-[1600px] py-9 md:flex md:items-center md:gap-12">
           <p className="eyebrow mb-6 whitespace-nowrap md:mb-0">Selected partners</p>
           <div className="grid flex-1 grid-cols-2 items-center gap-x-7 gap-y-6 sm:grid-cols-4 lg:grid-cols-8">
@@ -87,13 +87,11 @@ export function HomePage() {
       <section className="site-pad bg-[#f7f6f2] py-20 md:py-28">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-2 md:gap-5">
           <article>
-            <p className="eyebrow mb-4 border-t border-[rgba(20,20,20,.15)] pt-4">01 / Custom builds</p>
-            <div className="image-frame aspect-[3/2] overflow-hidden bg-[#ddd]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-argonaut-29.jpg" alt="Mechanic seen through the BiciWorks workshop window lettering" /></div>
+            <div className="image-frame aspect-[3/2] overflow-hidden rounded-[4px] bg-[#ddd]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-argonaut-29.jpg" alt="Mechanic seen through the BiciWorks workshop window lettering" /></div>
             <div className="mt-6 grid gap-4 xl:grid-cols-[1fr_1.1fr]"><h2 className="text-3xl tracking-[-0.04em] md:text-4xl">Custom Builds</h2><div><p className="text-sm leading-6 text-[#5a5a5a]">Have a dream build in mind? We put together one-of-a-kind road, gravel, and MTB setups from the frame up.</p><ArrowLink to="/custom-bikes">Explore custom builds</ArrowLink></div></div>
           </article>
           <article className="md:pt-24">
-            <p className="eyebrow mb-4 border-t border-[rgba(20,20,20,.15)] pt-4">02 / Service &amp; tuning</p>
-            <div className="image-frame aspect-[3/2] overflow-hidden bg-[#222]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-brake-service.jpg" alt="Mechanic bleeding bicycle brakes in black and white" /></div>
+            <div className="image-frame aspect-[3/2] overflow-hidden rounded-[4px] bg-[#222]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-brake-service.jpg" alt="Mechanic bleeding bicycle brakes in black and white" /></div>
             <div className="mt-6 grid gap-4 xl:grid-cols-[1fr_1.1fr]"><h2 className="text-3xl tracking-[-0.04em] md:text-4xl">Service &amp; Tuning</h2><div><p className="text-sm leading-6 text-[#5a5a5a]">Quick fixes, full overhauls, custom wheel building, and travel prep across all disciplines.</p><ArrowLink to="/workshop-services">Workshop services</ArrowLink></div></div>
           </article>
         </div>
@@ -112,7 +110,7 @@ export function InnerPage({ eyebrow, title, intro, image, items }: InnerPageProp
         <p className="eyebrow">{eyebrow}</p>
         <div className="mt-10 grid gap-8 md:grid-cols-2 md:items-end"><h1 className="max-w-3xl text-[clamp(3.5rem,7vw,7.5rem)] leading-[.92] tracking-[-0.06em]">{title}</h1><p className="max-w-xl text-lg leading-8 text-[#5a5a5a] md:ml-auto">{intro}</p></div>
       </section>
-      <div className="site-pad mx-auto max-w-[1600px]"><img className="h-[55vh] min-h-[440px] w-full object-cover" src={image} alt="" /></div>
+      <div className="site-pad mx-auto max-w-[1600px]"><img className="h-[55vh] min-h-[440px] w-full rounded-[4px] object-cover" src={image} alt="" /></div>
       <section className="site-pad mx-auto grid max-w-[1600px] gap-10 py-20 md:grid-cols-3 md:py-28">
         {items.map(([title, copy], index) => <article className="border-t border-black/20 pt-5" key={title}><p className="font-mono text-[10px] text-[#9a6a23]">0{index + 1}</p><h2 className="mt-8 text-2xl tracking-[-0.03em]">{title}</h2><p className="mt-4 max-w-sm text-sm leading-6 text-[#5a5a5a]">{copy}</p></article>)}
       </section>
