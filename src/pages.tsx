@@ -65,8 +65,8 @@ export function HomePage() {
   return (
     <>
       <section className="relative mt-[72px] min-h-[calc(100svh-72px)] overflow-hidden bg-[#1b1b1b]">
-        <img className="absolute inset-0 h-full w-full object-cover object-[65%_center]" src="/images/biciworks-hero.png" alt="Mechanic working on a custom gravel bike in the BiciWorks workshop" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,.78)_0%,rgba(10,10,10,.38)_48%,rgba(10,10,10,.12)_100%)]" />
+        <img className="absolute inset-0 h-full w-full object-cover object-center" src="/images/biciworks-argonaut-27.jpg" alt="Mechanic working on an Argonaut gravel bike in the BiciWorks workshop" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,.7)_0%,rgba(10,10,10,.42)_30%,rgba(10,10,10,0)_58%)]" />
         <div className="site-pad relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1600px] flex-col justify-end pb-10 pt-24 text-white md:pb-16">
           <p className="eyebrow mb-auto text-white/65">Girona, Catalonia <span className="ml-3 text-[#e09f3e]">41.9794° N</span></p>
           <h1 className="max-w-[850px] text-[clamp(3.5rem,8vw,8.5rem)] font-medium leading-[.88] tracking-[-0.065em]">Bike workshop<br />in Girona.</h1>
@@ -87,11 +87,11 @@ export function HomePage() {
       <section className="site-pad bg-[#f7f6f2] py-20 md:py-28">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-2 md:gap-5">
           <article>
-            <div className="image-frame aspect-[4/5] overflow-hidden rounded-[4px] bg-[#ddd]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-window.png" alt="Custom bicycle in the BiciWorks workshop window" /></div>
+            <div className="image-frame aspect-[3/2] overflow-hidden rounded-[4px] bg-[#ddd]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-argonaut-29.jpg" alt="Mechanic seen through the BiciWorks workshop window lettering" /></div>
             <div className="mt-6 grid gap-4 xl:grid-cols-[1fr_1.1fr]"><h2 className="text-3xl tracking-[-0.04em] md:text-4xl">Custom Builds</h2><div><p className="text-sm leading-6 text-[#5a5a5a]">Have a dream build in mind? We put together one-of-a-kind road, gravel, and MTB setups from the frame up.</p><ArrowLink to="/custom-bikes">Explore custom builds</ArrowLink></div></div>
           </article>
           <article className="md:pt-24">
-            <div className="image-frame aspect-[4/5] overflow-hidden rounded-[4px] bg-[#222]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-service.png" alt="Mechanic truing a bicycle wheel in black and white" /></div>
+            <div className="image-frame aspect-[3/2] overflow-hidden rounded-[4px] bg-[#222]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-brake-service.jpg" alt="Mechanic bleeding bicycle brakes in black and white" /></div>
             <div className="mt-6 grid gap-4 xl:grid-cols-[1fr_1.1fr]"><h2 className="text-3xl tracking-[-0.04em] md:text-4xl">Service &amp; Tuning</h2><div><p className="text-sm leading-6 text-[#5a5a5a]">Quick fixes, full overhauls, custom wheel building, and travel prep across all disciplines.</p><ArrowLink to="/workshop-services">Workshop services</ArrowLink></div></div>
           </article>
         </div>
