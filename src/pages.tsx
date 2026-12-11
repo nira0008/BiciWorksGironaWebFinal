@@ -1,8 +1,6 @@
 import { FormEvent, useState } from "react";
 import { Link } from "react-router";
 
-const partners = ["ARGONAUT", "BELLE CYCLES", "PIVOT", "FIFTYONE", "ENVE", "CERAMICSPEED", "CAST", "HOPE"];
-
 function ArrowLink({ to, children }: { to: string; children: React.ReactNode }) {
   return <Link className="arrow-link" to={to}>{children}<span aria-hidden="true">→</span></Link>;
 }
@@ -73,14 +71,6 @@ export function HomePage() {
           <div className="mt-8 flex max-w-3xl flex-col gap-7 border-t border-white/30 pt-6 md:flex-row md:items-end md:justify-between">
             <p className="max-w-lg text-base leading-7 text-white/80 md:text-lg">Custom builds, service, and tuning. From quick fixes to full rebuilds, we keep Girona riding.</p>
             <a href="#contact" className="button-light shrink-0">Contact the workshop <span>↘</span></a>
-          </div>
-        </div>
-      </section>
-      <section className="site-pad border-b border-black/10 bg-[#f7f6f2]">
-        <div className="mx-auto max-w-[1600px] py-9 md:flex md:items-center md:gap-12">
-          <p className="eyebrow mb-6 whitespace-nowrap md:mb-0">Selected partners</p>
-          <div className="grid flex-1 grid-cols-2 items-center gap-x-7 gap-y-6 sm:grid-cols-4 lg:grid-cols-8">
-            {partners.map((partner, index) => <span className={`text-center text-[12px] font-bold tracking-[-.03em] ${index % 3 === 1 ? "font-serif italic" : ""}`} key={partner}>{partner}</span>)}
           </div>
         </div>
       </section>
