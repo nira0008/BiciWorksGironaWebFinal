@@ -101,6 +101,107 @@ export function HomePage() {
   );
 }
 
+const servicePillars = [
+  {
+    tag: "01 / Quick fixes & travel prep",
+    copy: "Brake bleeds, electronic shifting setup, tubeless tyres, and bike box packing or assembly when you fly into Girona.",
+  },
+  {
+    tag: "02 / Full service, tuning & wheel building",
+    copy: "Complete strip-downs, bearing replacements, CeramicSpeed upgrades, and hand-built wheels tailored to how and where you ride.",
+  },
+  {
+    tag: "03 / Workshop shelf & coffee",
+    copy: "Tyres, tubes, sealant, and ride nutrition in stock, plus filter coffee on the counter and cold Dos Kiwis beer in the fridge.",
+  },
+];
+
+export function WorkshopServicesPage() {
+  return (
+    <div className="mt-[72px] bg-[#f7f6f2]">
+      <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
+        <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
+          <p className="eyebrow text-[#9a6a23]">+ Service &amp; Tuning</p>
+          <h1 className="mt-10 text-[clamp(3.7rem,8vw,8.75rem)] leading-[.88] tracking-[-0.065em]">
+            Workshop Services
+          </h1>
+          <div className="mt-12 grid gap-7 border-t border-[rgba(20,20,20,.15)] pt-6 md:grid-cols-2 md:gap-12">
+            <h2 className="max-w-lg text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
+              Every bike gets the same attention.
+            </h2>
+            <p className="max-w-2xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
+              Whether you need a quick fix before heading into the hills, drivetrain tuning for technical trails, or a complete winter rebuild, we take the time to get every detail right.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section className="site-pad border-b border-[rgba(20,20,20,.15)]">
+        <div className="mx-auto grid max-w-[1600px] md:grid-cols-3 md:divide-x md:divide-[rgba(20,20,20,.15)]">
+          {servicePillars.map(({ tag, copy }) => (
+            <article
+              className="border-b border-[rgba(20,20,20,.15)] py-10 last:border-b-0 md:border-b-0 md:px-8 md:py-14 md:first:pl-0 md:last:pr-0"
+              key={tag}
+            >
+              <p className="eyebrow min-h-10">{tag}</p>
+              <p className="mt-8 max-w-md text-sm leading-7 text-[#5a5a5a]">{copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="site-pad py-20 md:py-28">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
+            <p className="eyebrow">Workshop / In practice</p>
+            <p className="hidden font-mono text-[9px] uppercase tracking-[.14em] text-[#777] sm:block">Girona · 2025</p>
+          </div>
+          <div className="grid gap-px overflow-hidden bg-[rgba(20,20,20,.15)] md:grid-cols-[1.65fr_1fr]">
+            <figure className="min-h-[520px] bg-[#deddd8] md:min-h-[820px]">
+              <img
+                className="h-full w-full object-cover"
+                src="/images/workshop-wheel-truing.jpg"
+                alt="Mechanic truing an ENVE wheel at the workshop bench"
+              />
+            </figure>
+            <div className="grid min-h-[700px] gap-px bg-[rgba(20,20,20,.15)] md:min-h-[820px] md:grid-rows-2">
+              <figure className="overflow-hidden bg-[#deddd8]">
+                <img
+                  className="h-full w-full object-cover"
+                  src="/images/workshop-motion.jpg"
+                  alt="Bicycle moving in a workstand in black and white"
+                />
+              </figure>
+              <figure className="overflow-hidden bg-[#deddd8]">
+                <img
+                  className="h-full w-full object-cover object-center"
+                  src="/images/workshop-bikepacking.jpg"
+                  alt="Front suspension and bikepacking setup detail"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-pad border-t border-[rgba(20,20,20,.15)] bg-white py-14 md:py-20">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow text-[#9a6a23]">Workshop contact</p>
+            <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Need a hand with your bike?</h2>
+            <p className="mt-4 text-sm leading-6 text-[#5a5a5a] md:text-base">
+              Swing by Carrer Gaspar i Casal, 2 or send a message on WhatsApp.
+            </p>
+          </div>
+          <a className="button-dark shrink-0" href="https://wa.me/34672983785" target="_blank" rel="noreferrer">
+            Message on WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 type InnerPageProps = { eyebrow: string; title: string; intro: string; image: string; items: [string, string][] };
 
 export function InnerPage({ eyebrow, title, intro, image, items }: InnerPageProps) {

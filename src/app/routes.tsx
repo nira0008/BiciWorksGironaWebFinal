@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import { HomePage, InnerPage } from "../pages";
+import { HomePage, InnerPage, WorkshopServicesPage } from "../pages";
 import { SiteLayout } from "../site";
 
 export const router = createBrowserRouter([
@@ -10,11 +10,7 @@ export const router = createBrowserRouter([
       { index: true, Component: HomePage },
       {
         path: "workshop-services",
-        element: <InnerPage eyebrow="01 / Workshop" title="Service, without shortcuts." intro="From a quiet drivetrain to a complete overhaul, every bike receives the same careful diagnosis and considered workmanship." image="/images/biciworks-service.png" items={[
-          ["Workshop service", "Repairs, seasonal service and complete rebuilds for road, gravel and mountain bikes."],
-          ["Wheel building", "Hand-built wheels, spoke replacement, tension balancing and tubeless setup."],
-          ["Race & travel prep", "Pre-event checks, bike packing, reassembly and the final details before you ride."],
-        ]} />,
+        Component: WorkshopServicesPage,
       },
       {
         path: "custom-bikes",
