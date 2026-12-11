@@ -27,7 +27,9 @@ export function Header() {
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
           {navItems.map(([label, href]) => <NavLink className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`} to={href} key={href}>{label}</NavLink>)}
         </nav>
-        <Link to="/" className="col-start-2 text-[18px] font-bold tracking-[-0.045em] lg:text-[20px]" aria-label="BiciWorks home">BICIWORKS</Link>
+        <Link to="/" className="col-start-2 block" aria-label="BiciWorks home">
+          <img className="h-auto w-[132px] lg:w-[148px]" src="/logos/biciworks/wordmark-black.svg" alt="BiciWorks" />
+        </Link>
         <nav className="hidden items-center justify-end gap-7 lg:flex" aria-label="Secondary navigation">
           <NavLink className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`} to="/about">About</NavLink>
           <Link className="nav-link" to="/#contact">Contact</Link>
@@ -56,7 +58,9 @@ export function Footer() {
     <footer className="bg-[#141414] text-white">
       <div className="site-pad mx-auto grid max-w-[1600px] gap-12 py-16 md:grid-cols-3 md:py-20">
         <div>
-          <Link to="/" className="text-xl font-bold tracking-[-0.04em]">BICIWORKS</Link>
+          <Link to="/" className="block w-fit">
+            <img className="h-auto w-[172px]" src="/logos/biciworks/wordmark-white.svg" alt="BiciWorks" />
+          </Link>
           <p className="mt-5 max-w-[260px] text-sm leading-6 text-white/55">Custom Builds, Service &amp; Tuning.<br />Girona, Catalonia.</p>
         </div>
         <nav className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-white/70">
