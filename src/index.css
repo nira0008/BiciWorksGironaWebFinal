@@ -31,7 +31,8 @@
   .mobile-menu { max-height: 0; overflow: hidden; background: #f7f6f2; opacity: 0; transition: max-height 320ms ease, opacity 220ms ease; }
   .mobile-menu.open { max-height: 430px; opacity: 1; }
   .button-light, .button-dark { display: inline-flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 2rem; border: 1px solid rgba(255,255,255,.55); padding: .9rem 1.1rem; font-family: "IBM Plex Mono", monospace; font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
-  .button-light:hover { border-color: #fff; background: #fff; color: #141414; }
+  .button-light { border-color: #e09f3e; background: #e09f3e; color: #141414; }
+  .button-light:hover { border-color: #f0b35a; background: #f0b35a; color: #141414; }
   .button-dark { width: fit-content; border-color: #141414; background: #141414; color: white; }
   .button-dark:hover { border-color: #e09f3e; background: #e09f3e; color: #141414; }
   .arrow-link { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: .75rem; border-bottom: 1px solid #b8b6b0; padding-bottom: .35rem; font-family: "IBM Plex Mono", monospace; font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; transition: border-color 180ms ease, gap 180ms ease; }
