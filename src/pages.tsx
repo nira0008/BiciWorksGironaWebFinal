@@ -81,7 +81,7 @@ export function HomePage() {
             <div className="mt-6 grid gap-4 xl:grid-cols-[1fr_1.1fr]"><h2 className="text-3xl tracking-[-0.04em] md:text-4xl">Custom Builds</h2><div><p className="text-sm leading-6 text-[#5a5a5a]">Have a dream build in mind? We put together one-of-a-kind road, gravel, and MTB setups from the frame up.</p><ArrowLink to="/custom-bikes">Explore custom builds</ArrowLink></div></div>
           </article>
           <article className="md:pt-24">
-            <div className="image-frame aspect-[3/2] overflow-hidden rounded-[4px] bg-[#222]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-brake-service.jpg" alt="Mechanic bleeding bicycle brakes in black and white" /></div>
+            <div className="image-frame aspect-[3/2] overflow-hidden rounded-[4px] bg-[#222]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/workshop-motion.jpg" alt="Bike and mechanic moving through the workshop in black and white" /></div>
             <div className="mt-6 grid gap-4 xl:grid-cols-[1fr_1.1fr]"><h2 className="text-3xl tracking-[-0.04em] md:text-4xl">Service &amp; Tuning</h2><div><p className="text-sm leading-6 text-[#5a5a5a]">Quick fixes, full overhauls, custom wheel building, and travel prep across all disciplines.</p><ArrowLink to="/workshop-services">Workshop services</ArrowLink></div></div>
           </article>
         </div>
