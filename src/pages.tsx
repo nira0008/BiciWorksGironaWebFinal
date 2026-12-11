@@ -202,6 +202,107 @@ export function WorkshopServicesPage() {
   );
 }
 
+const customPartners = [
+  "Argonaut",
+  "Belle Cycles",
+  "Pivot",
+  "FiftyOne",
+  "ENVE",
+  "CeramicSpeed",
+  "Rizzo",
+  "Industry Nine",
+  "Hope",
+  "Cast",
+];
+
+export function CustomBikesPage() {
+  return (
+    <div className="mt-[72px] bg-[#f7f6f2]">
+      <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
+        <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
+          <p className="eyebrow text-[#9a6a23]">+ Custom Builds</p>
+          <h1 className="mt-10 text-[clamp(3.7rem,8vw,8.75rem)] leading-[.88] tracking-[-0.065em]">
+            Custom Bikes
+          </h1>
+          <div className="mt-12 grid gap-7 border-t border-[rgba(20,20,20,.15)] pt-6 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+            <h2 className="max-w-lg text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
+              Dream builds, done properly.
+            </h2>
+            <p className="max-w-3xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
+              If you have a specific build in mind, Rasmus is the guy to talk to. Every custom bike starts with a proper conversation in the workshop about how and where you ride, the geometry you need, and the feel you are after. We work with Argonaut, Belle Cycles, Pivot, FiftyOne, ENVE, CeramicSpeed, Rizzo, Industry Nine, Hope, Cast, and other select framebuilders and component makers, and we are always open to sourcing the exact frame or parts you want. Everything is put together from the bare frame up on our stand in Girona.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section className="site-pad py-14 md:py-20">
+        <div className="mx-auto max-w-[1600px]">
+          <p className="eyebrow mb-6">Frame &amp; Component Partners</p>
+          <div className="grid grid-cols-2 border-l border-t border-[rgba(20,20,20,.15)] sm:grid-cols-3 lg:grid-cols-5">
+            {customPartners.map((partner, index) => (
+              <div
+                className="flex min-h-24 items-center justify-center border-b border-r border-[rgba(20,20,20,.15)] px-4 text-center"
+                key={partner}
+              >
+                <span className={`text-[15px] font-semibold tracking-[-.025em] md:text-lg ${index === 1 || index === 5 ? "font-serif italic" : ""}`}>
+                  {partner}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="site-pad border-t border-[rgba(20,20,20,.15)] py-20 md:py-28">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
+            <p className="eyebrow">One bike / Built in Girona</p>
+            <p className="hidden font-mono text-[9px] uppercase tracking-[.14em] text-[#777] sm:block">Argonaut · Custom gravel</p>
+          </div>
+          <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
+            <img
+              className="h-full w-full object-cover"
+              src="/images/custom-argonaut-girona.jpg"
+              alt="Custom Argonaut gravel bike against a Girona graffiti wall"
+            />
+          </figure>
+          <div className="mt-px grid gap-px bg-[rgba(20,20,20,.15)] md:grid-cols-2">
+            <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
+              <img
+                className="h-full w-full object-cover"
+                src="/images/biciworks-argonaut-27.jpg"
+                alt="Rasmus assembling the custom Argonaut in the BiciWorks workshop"
+              />
+            </figure>
+            <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
+              <img
+                className="h-full w-full object-cover"
+                src="/images/biciworks-argonaut-29.jpg"
+                alt="BiciWorks workshop window reflection during the custom build"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-pad border-t border-[rgba(20,20,20,.15)] bg-white py-14 md:py-20">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow text-[#9a6a23]">Custom build enquiries</p>
+            <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Dream build in mind?</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-6 text-[#5a5a5a] md:text-base">
+              Swing by Carrer Gaspar i Casal, 2 for a coffee and a chat with Rasmus, or send a WhatsApp to get things started.
+            </p>
+          </div>
+          <a className="button-dark shrink-0" href="https://wa.me/34672983785" target="_blank" rel="noreferrer">
+            Message on WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 type InnerPageProps = { eyebrow: string; title: string; intro: string; image: string; items: [string, string][] };
 
 export function InnerPage({ eyebrow, title, intro, image, items }: InnerPageProps) {

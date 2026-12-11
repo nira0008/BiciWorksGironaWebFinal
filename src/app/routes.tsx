@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import { HomePage, InnerPage, WorkshopServicesPage } from "../pages";
+import { CustomBikesPage, HomePage, InnerPage, WorkshopServicesPage } from "../pages";
 import { SiteLayout } from "../site";
 
 export const router = createBrowserRouter([
@@ -14,11 +14,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "custom-bikes",
-        element: <InnerPage eyebrow="02 / Custom bikes" title="Built around the way you ride." intro="A custom bike is a conversation. We translate your terrain, fit and ambitions into a singular machine—assembled and tuned in Girona." image="/images/biciworks-window.png" items={[
-          ["Frame & fit", "We begin with your position, riding style and the roads you want to explore."],
-          ["Component curation", "Purposeful choices from trusted makers, balanced for performance and longevity."],
-          ["Build & handover", "Meticulous assembly, a detailed setup and follow-up once the bike has settled in."],
-        ]} />,
+        Component: CustomBikesPage,
       },
       {
         path: "social-rides",
