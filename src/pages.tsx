@@ -63,7 +63,7 @@ export function HomePage() {
   return (
     <>
       <section className="relative mt-[72px] min-h-[calc(100svh-72px)] overflow-hidden bg-[#1b1b1b]">
-        <img className="absolute inset-0 h-full w-full object-cover object-center" src="/images/biciworks-argonaut-29.jpg" alt="Rasmus working on an Argonaut bike through the BiciWorks workshop window" />
+        <img className="absolute inset-0 h-full w-full object-cover object-center" src="/images/home-hero-fullres.jpg" alt="Rasmus outside the BiciWorks workshop window with a custom bike" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,.7)_0%,rgba(10,10,10,.42)_30%,rgba(10,10,10,0)_58%)]" />
         <div className="site-pad relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1600px] flex-col justify-end pb-10 pt-24 text-white md:pb-16">
           <p className="eyebrow mb-auto text-white/65">Girona, Catalonia <span className="ml-3 text-[#e09f3e]">41.9794° N</span></p>
