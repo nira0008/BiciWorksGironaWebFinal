@@ -25,7 +25,7 @@
 @layer components {
   .site-pad { padding-left: clamp(1.25rem, 4vw, 4.5rem); padding-right: clamp(1.25rem, 4vw, 4.5rem); }
   .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.15em; line-height: 1.4; text-transform: uppercase; }
-  .nav-link { position: relative; font-family: "IBM Plex Mono", monospace; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+  .nav-link { position: relative; font-family: "IBM Plex Mono", monospace; font-size: 0.625rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
   .nav-link::after { position: absolute; bottom: -8px; left: 0; height: 1px; width: 0; background: #e09f3e; content: ""; transition: width 180ms ease; }
   .nav-link:hover::after, .nav-link.active::after { width: 100%; }
   .mobile-menu { max-height: 0; overflow: hidden; background: #f7f6f2; opacity: 0; transition: max-height 320ms ease, opacity 220ms ease; }
@@ -37,10 +37,10 @@
   .arrow-link { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: .75rem; border-bottom: 1px solid #b8b6b0; padding-bottom: .35rem; font-family: "IBM Plex Mono", monospace; font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; transition: border-color 180ms ease, gap 180ms ease; }
   .arrow-link:hover { gap: 1rem; border-color: #e09f3e; }
   .contact-label { margin-bottom: .5rem; font-family: "IBM Plex Mono", monospace; font-size: .5625rem; letter-spacing: .12em; text-transform: uppercase; color: #141414; }
-  .contact-button { display: flex; min-height: 48px; align-items: center; justify-content: center; border: 1px solid rgba(20,20,20,.2); padding: .75rem .5rem; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: .5625rem; letter-spacing: .06em; text-transform: uppercase; transition: border-color 180ms ease, background 180ms ease; }
-  .contact-button:hover { border-color: #e09f3e; background: #e09f3e; }
+  .contact-button { display: flex; min-height: 48px; align-items: center; justify-content: center; border: 1px solid #141414; background: #141414; color: white; padding: .75rem .5rem; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: .5625rem; letter-spacing: .08em; text-transform: uppercase; transition: border-color 180ms ease, background 180ms ease, color 180ms ease; }
+  .contact-button:hover { border-color: #e09f3e; background: #e09f3e; color: #141414; }
   .image-frame { position: relative; }
-  .image-frame::after { position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(20,20,20,.08); border-radius: 4px; content: ""; }
+  .image-frame::after { position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(20,20,20,.15); content: ""; }
 }
 
 @media (prefers-reduced-motion: reduce) {
