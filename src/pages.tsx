@@ -303,6 +303,101 @@ export function CustomBikesPage() {
   );
 }
 
+export function SocialRidesPage() {
+  const [rideSignupComplete, setRideSignupComplete] = useState(false);
+
+  const submitRideSignup = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setRideSignupComplete(true);
+  };
+
+  return (
+    <div className="mt-[72px] bg-[#f7f6f2]">
+      <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
+        <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
+          <p className="eyebrow text-[#9a6a23]">+ Community</p>
+          <h1 className="mt-10 text-[clamp(3.7rem,8vw,8.75rem)] leading-[.88] tracking-[-0.065em]">
+            Social Rides
+          </h1>
+          <div className="mt-12 grid gap-7 border-t border-[rgba(20,20,20,.15)] pt-6 md:grid-cols-[.9fr_1.1fr] md:gap-16">
+            <h2 className="max-w-xl text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
+              Good routes, good company, beer or coffee after.
+            </h2>
+            <p className="max-w-2xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
+              Once a month or so, we roll out from the workshop for a social ride around Girona, mostly gravel and MTB, with road rides mixed in too. Often we end up at Dos Kiwis Brewing in Rupià or grab coffee back in town. All paces are welcome, and we ride together.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section className="site-pad py-20 md:py-28">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
+            <p className="eyebrow">Out together / Girona</p>
+            <p className="hidden font-mono text-[9px] uppercase tracking-[.14em] text-[#777] sm:block">Gravel · MTB · Road</p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-[.82fr_1.18fr] md:gap-5">
+            <figure className="aspect-[2/3] overflow-hidden bg-[#deddd8]">
+              <img
+                className="h-full w-full object-cover"
+                src="/images/social-gravel-ride.jpg"
+                alt="Group gravel ride in motion outside Girona"
+              />
+            </figure>
+            <figure className="aspect-[4/3] overflow-hidden bg-[#deddd8] md:mt-28">
+              <img
+                className="h-full w-full object-cover"
+                src="/images/social-road-shadow.jpg"
+                alt="High-contrast road cycling shadows in black and white"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-pad border-t border-[rgba(20,20,20,.15)] bg-white py-14 md:py-20">
+        <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end lg:gap-16">
+          <div>
+            <p className="eyebrow text-[#9a6a23]">How to join</p>
+            <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Next Ride</h2>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-[#5a5a5a] md:text-base">
+              Dates, routes, and bike setups go out on Instagram (@biciworksgirona) and via email a few days before we roll.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 md:flex-row lg:justify-end">
+            <a
+              className="button-dark shrink-0"
+              href="https://www.instagram.com/biciworksgirona/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Follow @biciworksgirona <span aria-hidden="true">↗</span>
+            </a>
+            <form className="flex min-w-0 flex-1 lg:max-w-xl" onSubmit={submitRideSignup}>
+              <label className="sr-only" htmlFor="ride-email">Email address</label>
+              <input
+                className="min-w-0 flex-1 border border-r-0 border-[#141414] bg-white px-4 py-3 text-sm outline-none placeholder:text-[#777] disabled:text-[#5a5a5a]"
+                id="ride-email"
+                type="email"
+                placeholder={rideSignupComplete ? "You’re on the ride list." : "Email address"}
+                required
+                disabled={rideSignupComplete}
+              />
+              <button
+                className="min-h-12 shrink-0 border border-[#141414] bg-[#141414] px-5 font-mono text-[10px] uppercase tracking-[.1em] text-white transition hover:border-[#e09f3e] hover:bg-[#e09f3e] hover:text-[#141414] disabled:border-[#e09f3e] disabled:bg-[#e09f3e] disabled:text-[#141414]"
+                type="submit"
+                disabled={rideSignupComplete}
+              >
+                {rideSignupComplete ? "Signed up" : "Sign up"}
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 type InnerPageProps = { eyebrow: string; title: string; intro: string; image: string; items: [string, string][] };
 
 export function InnerPage({ eyebrow, title, intro, image, items }: InnerPageProps) {

@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import { CustomBikesPage, HomePage, InnerPage, WorkshopServicesPage } from "../pages";
+import { CustomBikesPage, HomePage, InnerPage, SocialRidesPage, WorkshopServicesPage } from "../pages";
 import { SiteLayout } from "../site";
 
 export const router = createBrowserRouter([
@@ -18,11 +18,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "social-rides",
-        element: <InnerPage eyebrow="03 / Social rides" title="Good roads, shared." intro="Monthly rides from the workshop into the hills around Girona. Social pace, considered routes, and coffee at the end." image="/images/biciworks-hero.png" items={[
-          ["Monthly roll-out", "Dates and routes are shared with our email list a few days before each ride."],
-          ["All disciplines", "Road and gravel routes rotate with the season, weather and mood."],
-          ["Ride together", "No racing and no one left behind. Bring a well-maintained bike and good energy."],
-        ]} />,
+        Component: SocialRidesPage,
       },
       {
         path: "about",
