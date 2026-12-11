@@ -398,6 +398,88 @@ export function SocialRidesPage() {
   );
 }
 
+export function AboutPage() {
+  return (
+    <div className="mt-[72px] bg-[#f7f6f2]">
+      <section className="site-pad border-b border-[rgba(20,20,20,.15)] py-20 md:py-28">
+        <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-[.92fr_1.08fr] lg:gap-16">
+          <div className="flex flex-col lg:py-4">
+            <p className="eyebrow text-[#9a6a23]">+ About BiciWorks</p>
+            <h1 className="mt-10 max-w-3xl text-[clamp(3.6rem,6.8vw,7.75rem)] leading-[.9] tracking-[-0.06em]">
+              Run by a rider and mechanic.
+            </h1>
+            <div className="mt-auto pt-12 md:pt-20">
+              <p className="max-w-2xl border-t border-[rgba(20,20,20,.15)] pt-6 text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
+                BiciWorks is run by Rasmus, a formally trained Danish bike mechanic who grew up racing junior road in Denmark before making Girona home in 2019. You will find him out on the road, exploring Girona&apos;s gravel tracks, or riding enduro trails on his Pivot. That background goes straight into the workshop, whether he is building a dream bike from scratch or getting your everyday ride running smoothly.
+              </p>
+            </div>
+          </div>
+          <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8] lg:aspect-[4/5]">
+            <img
+              className="h-full w-full object-cover object-[56%_center]"
+              src="/images/about-rasmus-coffee.jpg"
+              alt="Rasmus pouring filter coffee in the morning sun inside BiciWorks"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section className="site-pad py-20 md:py-28">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="mb-9 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
+            <div>
+              <p className="eyebrow">Workshop details / Location</p>
+              <h2 className="mt-4 text-4xl tracking-[-0.045em] md:text-6xl">Visit the workshop</h2>
+            </div>
+            <span className="hidden font-mono text-[10px] uppercase tracking-[.14em] text-[#777] md:block">Girona old town</span>
+          </div>
+
+          <div className="border border-[rgba(20,20,20,.15)] bg-white lg:grid lg:grid-cols-2">
+            <div className="min-h-[360px] bg-[#deddd8] lg:min-h-[560px]">
+              <iframe
+                title="Map to BiciWorks Girona"
+                className="h-full min-h-[360px] w-full grayscale-[85%] lg:min-h-[560px]"
+                src="https://maps.google.com/maps?q=Carrer%20Gaspar%20i%20Casal%2C%202%2C%2017001%20Girona&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+              />
+            </div>
+            <div className="flex flex-col justify-between border-t border-[rgba(20,20,20,.15)] p-7 md:p-12 lg:border-l lg:border-t-0 lg:p-14">
+              <div>
+                <p className="eyebrow text-[#e09f3e]">Open weekdays</p>
+                <h3 className="mt-7 text-3xl tracking-[-0.035em] md:text-4xl">BiciWorks Girona</h3>
+                <div className="mt-8 grid gap-7 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2">
+                  <div>
+                    <p className="contact-label">Find us</p>
+                    <p>Carrer Gaspar i Casal, 2<br />17001 Girona</p>
+                  </div>
+                  <div>
+                    <p className="contact-label">Opening hours</p>
+                    <p>Mon-Fri: 9:00 - 17:00<br />Sat-Sun: Closed</p>
+                  </div>
+                  <div>
+                    <p className="contact-label">Phone / WhatsApp</p>
+                    <a className="hover:text-black" href="tel:+34672983785">+34 672 983 785</a>
+                  </div>
+                  <div>
+                    <p className="contact-label">Email</p>
+                    <a className="break-all hover:text-black" href="mailto:biciworksgirona@gmail.com">biciworksgirona@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-12 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <a className="contact-button" href="https://wa.me/34672983785" target="_blank" rel="noreferrer">WhatsApp</a>
+                <a className="contact-button" href="tel:+34672983785">Call</a>
+                <a className="contact-button" href="mailto:biciworksgirona@gmail.com">Email</a>
+                <a className="contact-button" href="https://maps.google.com/?q=Carrer+Gaspar+i+Casal+2+Girona" target="_blank" rel="noreferrer">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 type InnerPageProps = { eyebrow: string; title: string; intro: string; image: string; items: [string, string][] };
 
 export function InnerPage({ eyebrow, title, intro, image, items }: InnerPageProps) {
