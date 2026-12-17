@@ -112,8 +112,6 @@ function openWhatsApp(event: FormEvent<HTMLFormElement>) {
 }
 
 export function ContactPage() {
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${contact.street}, ${contact.postalCode} ${contact.city}`)}`;
-
   return (
     <div className="mt-[72px] bg-[#f7f6f2]">
       <header id="contact" className="site-pad scroll-mt-24 border-b border-black/15 py-16 md:py-24">
@@ -180,7 +178,7 @@ export function ContactPage() {
         <div className="mx-auto max-w-[1280px]">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4">
             <h2 id="contact-map-title" className="text-2xl tracking-[-0.035em] md:text-3xl">Find the workshop</h2>
-            <a className="arrow-link mt-0 min-h-11 text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={directionsUrl} target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+            <a className="arrow-link mt-0 min-h-11 text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.directionsUrl} target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
           </div>
           <iframe title={`Map to ${contact.name}`} className="block h-[340px] w-full border border-black/15 bg-[#deddd8] grayscale-[85%] md:h-[440px]" src={contact.mapEmbedUrl} loading="lazy" />
         </div>
@@ -225,7 +223,9 @@ export function HomePage() {
             <p className="eyebrow">Custom Builds</p>
             <h2 id="home-builds-title" className="mt-4 text-balance text-3xl leading-tight tracking-[-0.04em] lg:text-4xl xl:text-5xl">Every custom build starts with a good cup of coffee.</h2>
             <div className="mt-2 flex flex-col items-start">
-              <ArrowLink to="/custom-bikes">Explore custom builds</ArrowLink>
+              <a className="arrow-link focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.directionsUrl} target="_blank" rel="noreferrer">
+                Get directions to the shop <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -243,61 +243,6 @@ export function HomePage() {
       <HomeCommunity />
       <HomeContactStrip />
     </>
-  );
-}
-
-export function CustomBikesPage() {
-  return (
-    <div className="mt-[72px] bg-[#f7f6f2]">
-      <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
-        <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
-          <p className="eyebrow text-[#9a6a23]">+ Custom Builds</p>
-          <h1 className="mt-6 text-balance text-[clamp(2.75rem,8vw,8.75rem)] leading-[.98] tracking-[-0.06em] md:mt-10">
-            Custom Bikes
-          </h1>
-          <div className="mt-8 grid gap-5 border-t border-[rgba(20,20,20,.15)] pt-6 md:mt-12 md:grid-cols-[.8fr_1.2fr] md:gap-10 lg:gap-16">
-            <h2 className="max-w-lg text-balance text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
-              Dream builds, done properly.
-            </h2>
-            <p className="max-w-3xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
-              If you have a specific build in mind, Rasmus is the guy to talk to. Every custom bike starts with a proper conversation in the workshop about how and where you ride, the geometry you need, and the feel you are after. We work with Argonaut, Belle Cycles, Pivot, FiftyOne, ENVE, CeramicSpeed, Rizzo, Industry Nine, Hope, Cast, and other select framebuilders and component makers, and we are always open to sourcing the exact frame or parts you want. Everything is put together from the bare frame up on our stand in Girona.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <section aria-labelledby="custom-gallery" className="site-pad py-20 md:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
-            <h2 id="custom-gallery" className="eyebrow">One bike / Built in Girona</h2>
-            <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Argonaut · Custom gravel</p>
-          </div>
-          <figure className="aspect-[5/4] overflow-hidden bg-[#deddd8] sm:aspect-[3/2]">
-            <Photo
-              className="h-full w-full object-cover object-right sm:object-center"
-              name="custom-build-workshop" large={1920} sizes="(min-width: 1744px) 1600px, (min-width: 640px) 92vw, 110vw"
-              width={1920} height={1280}
-              alt="Rasmus working on a custom Argonaut gravel bike in a repair stand at the BiciWorks workshop"
-            />
-          </figure>
-        </div>
-      </section>
-
-      <section className="site-pad border-t border-[rgba(20,20,20,.15)] bg-white py-14 md:py-20">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="eyebrow text-[#9a6a23]">Custom build enquiries</p>
-            <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Dream build in mind?</h2>
-            <p className="mt-4 max-w-3xl text-sm leading-6 text-[#5a5a5a] md:text-base">
-              Swing by {contact.street} for a coffee and a chat with Rasmus, or send a WhatsApp to get things started.
-            </p>
-          </div>
-          <a className="button-dark shrink-0" href={contact.whatsappUrl} target="_blank" rel="noreferrer">
-            Message on WhatsApp <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-    </div>
   );
 }
 
