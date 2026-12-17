@@ -113,8 +113,9 @@ export function Footer() {
     <footer className="bg-[#141414] text-white">
       <div className="site-pad mx-auto grid max-w-[1600px] gap-8 py-12 md:grid-cols-[1fr_1.3fr] md:py-16 lg:grid-cols-3 lg:gap-12 lg:py-20">
         <div>
-          <Link to="/" className="flex min-h-11 w-fit items-center" aria-label="BiciWorks home">
-            <img className="h-auto w-[172px]" src="/logos/biciworks/wordmark-white.svg" width={172} height={24} loading="lazy" decoding="async" alt="BiciWorks" />
+          <Link to="/" className="flex min-h-11 w-fit max-w-full items-center gap-3" aria-label="BiciWorks home">
+            <img className="size-14 shrink-0" src="/logos/biciworks/badge-mark-white.svg" width={56} height={56} loading="lazy" decoding="async" alt="" />
+            <img className="h-auto w-[148px] min-w-0" src="/logos/biciworks/wordmark-white.svg" width={148} height={21} loading="lazy" decoding="async" alt="" />
           </Link>
           <p className="mt-5 max-w-[260px] text-sm leading-6 text-white/55">Custom Builds, Service &amp; Tuning.<br />{workshopContact.city}, {workshopContact.region}.</p>
         </div>

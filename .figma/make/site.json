@@ -1,5 +1,8 @@
 {
   "description": "Explore BiciWorks Girona’s custom bike builds, bicycle servicing, social rides, and workshop contact details for riders in Girona, Catalonia.",
+  "icons": {
+    "icon": "/biciworks-icon.png"
+  },
   "robots": {
     "index": false
   },
