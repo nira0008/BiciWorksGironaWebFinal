@@ -220,7 +220,6 @@ export function HomePage() {
             <h2 id="home-builds-title" className="mt-4 text-balance text-3xl leading-tight tracking-[-0.04em] lg:text-4xl xl:text-5xl">Every custom build starts with a good cup of coffee.</h2>
             <div className="mt-2 flex flex-col items-start">
               <ArrowLink to="/custom-bikes">Explore custom builds</ArrowLink>
-              <Link to="/workshop-services" className="inline-flex min-h-11 items-center text-sm text-[#141414] underline decoration-black/30 underline-offset-4 hover:decoration-black focus-visible:outline-2 focus-visible:outline-offset-2">Workshop Services <span className="ml-2" aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>
@@ -238,111 +237,6 @@ export function HomePage() {
       <HomeCommunity />
       <HomeContactStrip />
     </>
-  );
-}
-
-const servicePillars = [
-  {
-    tag: "01 / Quick fixes & travel prep",
-    copy: "Brake bleeds, electronic shifting setup, tubeless tyres, and bike box packing or assembly when you fly into Girona.",
-  },
-  {
-    tag: "02 / Full service, tuning & wheel building",
-    copy: "Complete strip-downs, bearing replacements, CeramicSpeed upgrades, and hand-built wheels tailored to how and where you ride.",
-  },
-  {
-    tag: "03 / Workshop shelf & coffee",
-    copy: "Tyres, tubes, sealant, and ride nutrition in stock, plus filter coffee on the counter and cold Dos Kiwis beer in the fridge.",
-  },
-];
-
-export function WorkshopServicesPage() {
-  return (
-    <div className="mt-[72px] bg-[#f7f6f2]">
-      <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
-        <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
-          <p className="eyebrow text-[#9a6a23]">+ Service &amp; Tuning</p>
-          <h1 className="mt-6 text-balance text-[clamp(2.75rem,8vw,8.75rem)] leading-[.98] tracking-[-0.06em] md:mt-10">
-            Workshop Services
-          </h1>
-          <div className="mt-8 grid gap-5 border-t border-[rgba(20,20,20,.15)] pt-6 md:mt-12 md:grid-cols-2 md:gap-12">
-            <h2 className="max-w-lg text-balance text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
-              Every bike gets the same attention.
-            </h2>
-            <p className="max-w-2xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
-              Whether you need a quick fix before heading into the hills, drivetrain tuning for technical trails, or a complete winter rebuild, we take the time to get every detail right.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <section aria-labelledby="workshop-offerings" className="site-pad border-b border-[rgba(20,20,20,.15)]">
-        <h2 id="workshop-offerings" className="sr-only">What the workshop offers</h2>
-        <div className="mx-auto grid max-w-[1600px] md:grid-cols-3 md:divide-x md:divide-[rgba(20,20,20,.15)]">
-          {servicePillars.map(({ tag, copy }) => (
-            <article
-              className="border-b border-[rgba(20,20,20,.15)] py-7 last:border-b-0 md:border-b-0 md:px-5 md:py-12 md:first:pl-0 md:last:pr-0 lg:px-8"
-              key={tag}
-            >
-              <h3 className="eyebrow md:min-h-14">{tag}</h3>
-              <p className="mt-3 max-w-md text-sm leading-7 text-[#5a5a5a] md:mt-4">{copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="workshop-gallery" className="site-pad py-20 md:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
-            <h2 id="workshop-gallery" className="eyebrow">Workshop / In practice</h2>
-            <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Girona · 2025</p>
-          </div>
-          <div className="grid gap-px bg-[rgba(20,20,20,.15)] lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]">
-            <figure className="relative aspect-[3/2] overflow-hidden bg-[#deddd8] lg:aspect-auto">
-              <Photo
-                className="absolute inset-0 h-full w-full object-cover object-[55%_center]"
-                name="workshop-wheel-truing" large={1600}
-                sizes="(min-width: 1744px) 1039px, (min-width: 1024px) 60vw, 92vw"
-                alt="Mechanic truing an ENVE wheel at the workshop bench"
-              />
-            </figure>
-            <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-1">
-              <figure className="relative aspect-[3/2] overflow-hidden bg-[#deddd8] sm:aspect-square lg:aspect-[3/2]">
-                <Photo
-                  className="absolute inset-0 h-full w-full object-cover"
-                  name="workshop-motion" large={1200}
-                  sizes="(min-width: 1744px) 561px, (min-width: 1024px) 33vw, (min-width: 640px) 46vw, 92vw"
-                  alt="Black-and-white motion blur of a bicycle wheel beside the BiciWorks workshop bench"
-                />
-              </figure>
-              <figure className="relative aspect-[2/3] overflow-hidden bg-[#deddd8] sm:aspect-square lg:aspect-[4/5]">
-                <Photo
-                  className="absolute inset-0 h-full w-full object-cover object-[50%_65%]"
-                  name="workshop-bikepacking" large={1200}
-                  sizes="(min-width: 1744px) 561px, (min-width: 1024px) 33vw, (min-width: 640px) 46vw, 92vw"
-                  alt="Front wheel, suspension fork and handlebar bag on a bikepacking bike"
-                />
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="site-pad border-t border-[rgba(20,20,20,.15)] bg-white py-14 md:py-20">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="eyebrow text-[#9a6a23]">Workshop contact</p>
-            <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Need a hand with your bike?</h2>
-            <p className="mt-4 text-sm leading-6 text-[#5a5a5a] md:text-base">
-              Swing by {contact.street} or send a message on WhatsApp.
-            </p>
-          </div>
-          <a className="button-dark shrink-0" href={contact.whatsappUrl} target="_blank" rel="noreferrer">
-            Message on WhatsApp <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-    </div>
   );
 }
 

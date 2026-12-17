@@ -4,7 +4,6 @@ import { workshopContact } from "./contact";
 import blackWordmark from "../public/logos/biciworks/wordmark-black.svg?raw";
 
 const footerLinks = [
-  ["Workshop Services", "/workshop-services"],
   ["Custom Bikes", "/custom-bikes"],
   ["Social Rides", "/social-rides"],
 ] as const;
