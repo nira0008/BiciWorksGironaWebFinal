@@ -423,30 +423,67 @@ export function SocialRidesPage() {
 export function AboutPage() {
   return (
     <div className="mt-[72px] bg-[#f7f6f2]">
-      <section className="site-pad border-b border-[rgba(20,20,20,.15)] py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-[.92fr_1.08fr] lg:gap-16">
-          <div className="flex flex-col lg:py-4">
-            <p className="eyebrow text-[#9a6a23]">+ About BiciWorks</p>
-            <h1 className="mt-10 max-w-3xl text-[clamp(3.6rem,6.8vw,7.75rem)] leading-[.9] tracking-[-0.06em]">
-              Run by a rider and mechanic.
-            </h1>
-            <div className="mt-auto pt-12 md:pt-20">
-              <p className="max-w-2xl border-t border-[rgba(20,20,20,.15)] pt-6 text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
-                BiciWorks is run by Rasmus, a formally trained Danish bike mechanic who grew up racing junior road in Denmark before making Girona home in 2019. You will find him out on the road, exploring Girona&apos;s gravel tracks, or riding enduro trails on his Pivot. That background goes straight into the workshop, whether he is building a dream bike from scratch or getting your everyday ride running smoothly.
-              </p>
-            </div>
+      <header className="site-pad border-b border-[rgba(20,20,20,.15)] py-16 md:py-24">
+        <div className="mx-auto max-w-[1280px]">
+          <h1 className="text-[clamp(3.6rem,6.8vw,7.75rem)] leading-[.95] tracking-[-0.06em]">About Me</h1>
+          <p className="mt-7 max-w-2xl font-display text-2xl font-medium text-balance tracking-[-0.035em] md:text-4xl">Every Sunday ride starts with a good cup of coffee.</p>
+        </div>
+      </header>
+
+      <section aria-labelledby="about-roots-title" className="site-pad border-b border-[rgba(20,20,20,.15)] py-14 md:py-20">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-8 md:grid-cols-[1.2fr_.8fr] lg:gap-20">
+          <div>
+            <h2 id="about-roots-title" className="eyebrow text-sm">01 / The Roots</h2>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
+              My name is Rasmus. I&apos;ve been working with bikes professionally since 2013, but my relationship with cycling goes back much further. Growing up racing juniors in Denmark, I spent the warmer months on the road and the winters on the mountain bike. These days, when I’m not working at the shop, you&apos;ll find me riding pretty much anything with two wheels.
+            </p>
           </div>
-          <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8] lg:aspect-[4/5]">
-            <img
-              className="h-full w-full object-cover object-[56%_center]"
-              src="/images/about-rasmus-coffee.jpg"
-              alt="Rasmus pouring filter coffee in the morning sun inside BiciWorks"
-            />
+          <figure className="w-full max-w-[300px] md:justify-self-center">
+            <img className="h-auto w-full bg-[#deddd8]" src="/images/about-roots.webp" width={463} height={700} loading="lazy" decoding="async" alt="A young Rasmus racing on the road in Denmark" />
           </figure>
         </div>
       </section>
 
-      <WorkshopLocation variant="about" />
+      <section aria-labelledby="about-shop-title" className="site-pad border-b border-[rgba(20,20,20,.15)] py-14 md:py-20">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-8 md:grid-cols-[1.15fr_.85fr] lg:gap-16">
+          <div className="md:col-start-2 md:row-start-1">
+            <h2 id="about-shop-title" className="eyebrow text-sm">02 / Girona &amp; the Shop</h2>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
+              In 2019, I moved to Girona, a place that quickly became home. Eventually, I decided to turn a long-time dream into reality and open my own bike shop. A place where I could do what I love, work on all kinds of bikes and bring a little more of the cycling community together.
+            </p>
+          </div>
+          <figure className="md:col-start-1 md:row-start-1">
+            <img className="h-auto w-full bg-[#deddd8]" src="/images/about-storefront.webp" width={1600} height={1067} loading="lazy" decoding="async" alt="Rasmus sitting in the BiciWorks shop window beneath the storefront lettering" />
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-craft-title" className="site-pad border-b border-[rgba(20,20,20,.15)] py-14 md:py-20">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="mx-auto max-w-2xl">
+            <h2 id="about-craft-title" className="eyebrow text-sm">03 / The Craft &amp; Coffee</h2>
+            <p className="mt-6 text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
+              For me, one of the best things about being a bike mechanic is the variety. I enjoy getting stuck into a challenging build just as much as finding a creative solution to a tricky mechanical problem. No two projects are quite the same, and that&apos;s exactly how I like it. But just as important as the bikes are the people behind them. I love getting to know my customers, catching up with familiar faces and meeting new ones.
+            </p>
+          </div>
+          <figure className="my-8 md:my-12">
+            <img className="h-auto w-full bg-[#deddd8]" src="/images/about-rasmus-coffee.jpg" width={2000} height={1334} loading="lazy" decoding="async" alt="Rasmus pouring filter coffee in the morning sun inside BiciWorks" />
+          </figure>
+          <p className="mx-auto max-w-2xl text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
+            I wanted the shop to be more than just a workshop. Somewhere you can bring your bike, ask questions, share a coffee or simply drop by for a chat. And speaking of coffee, every custom build starts with one. Always served black, of course. I&apos;m from Jutland, after all.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-closing-title" className="site-pad bg-white py-14 md:py-20">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 id="about-closing-title" className="max-w-3xl text-3xl tracking-[-0.045em] md:text-5xl">Every Sunday session ends with a good craft beer!</h2>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[#5a5a5a]">Whether you&apos;ve got a tricky bike problem, an idea for a custom build or just fancy a chat, you&apos;re always welcome to stop by.</p>
+          </div>
+          <div className="shrink-0"><ArrowLink to="/contact">Get in touch</ArrowLink></div>
+        </div>
+      </section>
     </div>
   );
 }
