@@ -272,29 +272,14 @@ export function CustomBikesPage() {
             <h2 id="custom-gallery" className="eyebrow">One bike / Built in Girona</h2>
             <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Argonaut · Custom gravel</p>
           </div>
-          <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
+          <figure className="aspect-[5/4] overflow-hidden bg-[#deddd8] sm:aspect-[3/2]">
             <Photo
-              className="h-full w-full object-cover"
-              name="custom-argonaut-girona" large={1600} sizes="(min-width: 1744px) 1600px, 92vw"
-              alt="Custom Argonaut gravel bike against a Girona graffiti wall"
+              className="h-full w-full object-cover object-right sm:object-center"
+              name="custom-build-workshop" large={1920} sizes="(min-width: 1744px) 1600px, (min-width: 640px) 92vw, 110vw"
+              width={1920} height={1280}
+              alt="Rasmus working on a custom Argonaut gravel bike in a repair stand at the BiciWorks workshop"
             />
           </figure>
-          <div className="mt-px grid gap-px bg-[rgba(20,20,20,.15)] md:grid-cols-2">
-            <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
-              <Photo
-                className="h-full w-full object-cover"
-                name="biciworks-argonaut-27" large={1920} sizes="(min-width: 1744px) 800px, (min-width: 768px) 46vw, 92vw"
-                alt="Rasmus assembling the custom Argonaut in the BiciWorks workshop"
-              />
-            </figure>
-            <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
-              <Photo
-                className="h-full w-full object-cover"
-                name="biciworks-argonaut-29" large={1280} sizes="(min-width: 1744px) 800px, (min-width: 768px) 46vw, 92vw"
-                alt="BiciWorks workshop window reflection during the custom build"
-              />
-            </figure>
-          </div>
         </div>
       </section>
 
