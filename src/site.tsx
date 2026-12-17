@@ -118,9 +118,9 @@ export function Footer() {
           </Link>
           <p className="mt-5 max-w-[260px] text-sm leading-6 text-white/55">Custom Builds, Service &amp; Tuning.<br />{workshopContact.city}, {workshopContact.region}.</p>
         </div>
-        <nav className="grid grid-cols-2 gap-x-4 text-sm text-white/70 [&>a]:flex [&>a]:min-h-11 [&>a]:items-center" aria-label="Footer navigation">
+        <nav className="flex flex-wrap items-center gap-x-4 self-start text-sm whitespace-nowrap text-white/70 [&>a]:inline-flex [&>a]:min-h-11 [&>a]:min-w-11 [&>a]:items-center" aria-label="Footer navigation">
           <Link className="hover:text-white" to="/about">About</Link><Link className="hover:text-white" to="/contact">Contact</Link>
-          <a className="break-all hover:text-white" href={workshopContact.instagramUrl} target="_blank" rel="noreferrer">{workshopContact.instagramHandle}</a>
+          <a className="hover:text-white" href={workshopContact.instagramUrl} target="_blank" rel="noreferrer">{workshopContact.instagramHandle}</a>
         </nav>
         <div className="lg:text-right">
           <a className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 py-2 font-mono text-xs tracking-wide text-white/80 transition hover:border-[#e09f3e] hover:text-white" href={workshopContact.mapsUrl} target="_blank" rel="noreferrer"><span className="mr-2 text-[#e09f3e]">★</span> 5.0 on Google</a>
