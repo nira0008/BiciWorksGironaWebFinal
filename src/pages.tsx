@@ -39,18 +39,23 @@ function RideInstagramLink() {
 function HomeCommunity() {
   return (
     <section aria-labelledby="home-community-title" className="site-pad border-y border-black/10 bg-white py-16 md:py-24">
-      <div className="mx-auto max-w-[1600px]">
-        <p className="eyebrow mb-5">Community / {contact.city}</p>
-        <Photo className="h-auto w-full bg-[#deddd8]" name="home-sunday-ride" large={1600} sizes="(min-width: 1744px) 1600px, 92vw" width={1600} height={1066} alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
-        <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 lg:items-end">
-          <div>
-            <h2 id="home-community-title" className="text-3xl leading-tight tracking-[-0.04em] md:text-4xl">Every Sunday ride starts with a good cup of coffee.</h2>
-            <p className="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.04em] md:text-4xl">Every Sunday session ends with a good craft beer!</p>
+      <div className="mx-auto max-w-[1320px]">
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-x-8 md:gap-y-8 xl:gap-x-14">
+          <div className="pb-4 md:col-start-1 md:row-start-1 md:pb-0 xl:pt-4">
+            <p className="eyebrow text-[#80551b]">Community / {contact.city}</p>
+            <h2 id="home-community-title" className="mt-5 max-w-[19ch] text-balance text-[clamp(2rem,4.3vw,3.75rem)] leading-[1.04] tracking-[-0.045em]">
+              Every Sunday ride starts with a good cup of coffee.
+            </h2>
+            <p className="mt-4 max-w-[31ch] text-pretty font-display text-xl font-medium leading-tight tracking-[-0.025em] text-[#5a5a5a] md:mt-6 md:text-2xl">
+              Every Sunday session ends with a good craft beer!
+            </p>
           </div>
-          <div className="flex flex-wrap items-end gap-x-6 gap-y-3 md:justify-self-end">
-            <ArrowLink to="/social-rides">Social rides</ArrowLink>
-            <RideInstagramLink />
-          </div>
+          <Photo className="aspect-[4/5] w-full self-end bg-[#deddd8] object-cover object-[center_58%] sm:max-md:aspect-[4/3] md:col-start-2 md:row-span-2 md:row-start-1" name="home-ride-in-motion" large={1280} sizes="(min-width: 1440px) 565px, (min-width: 768px) 41vw, 92vw" width={1280} height={1920} alt="A group of cyclists riding close together on a tree-lined path" />
+          <Photo className="h-auto w-full self-end bg-[#deddd8] md:col-start-1 md:row-start-2" name="home-sunday-ride" large={1600} sizes="(min-width: 1440px) 703px, (min-width: 768px) 51vw, 92vw" width={1600} height={1066} alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-black/15 pt-6 md:mt-10 [&>.arrow-link]:mt-0">
+          <ArrowLink to="/social-rides">Social rides</ArrowLink>
+          <RideInstagramLink />
         </div>
       </div>
     </section>
