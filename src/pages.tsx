@@ -75,15 +75,29 @@ export function ContactPage() {
 export function HomePage() {
   return (
     <>
-      <section className="relative mt-[72px] min-h-[calc(100svh-72px)] overflow-hidden bg-[#1b1b1b]">
-        <img className="absolute inset-0 h-full w-full object-cover object-center" src="/images/biciworks-brake-service.jpg" alt="Mechanic working in motion inside the BiciWorks workshop" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,10,.82)_0%,rgba(10,10,10,.58)_38%,rgba(10,10,10,.3)_100%)]" />
-        <div className="site-pad relative mx-auto flex min-h-[calc(100svh-72px)] max-w-[1600px] flex-col justify-end pb-10 pt-24 text-white md:pb-16">
-          <p className="eyebrow mb-auto text-white/65">Girona, Catalonia <span className="ml-3 text-[#e09f3e]">41.9794° N</span></p>
-          <h1 className="max-w-[850px] text-[clamp(3.5rem,8vw,8.5rem)] font-medium leading-[.88] tracking-[-0.065em]">Bike workshop<br />in Girona.</h1>
-          <div className="mt-8 flex max-w-3xl flex-col gap-7 border-t border-white/30 pt-6 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-lg text-base leading-7 text-white/80 md:text-lg">Custom builds, service, and tuning. From quick fixes to full rebuilds, we keep Girona riding.</p>
-            <Link to="/contact" className="button-light shrink-0">Contact the workshop <span>↘</span></Link>
+      <section aria-labelledby="home-hero-title" className="relative mt-[72px] overflow-hidden bg-[#1b1b1b]">
+        <img
+          className="block aspect-[4/3] w-full object-cover object-[56%_center] sm:aspect-[2/1] sm:object-[center_24%] lg:absolute lg:inset-0 lg:h-full lg:object-[center_18%]"
+          src="/images/home-rasmus-1280.webp"
+          srcSet="/images/home-rasmus-768.webp 768w, /images/home-rasmus-1280.webp 1280w, /images/home-rasmus-2048.webp 2048w"
+          sizes="100vw"
+          width={2048}
+          height={1151}
+          fetchPriority="high"
+          alt="Rasmus sitting at the BiciWorks workshop bench, holding a cup of coffee"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(10,10,10,.78)_0%,rgba(10,10,10,.68)_35%,rgba(10,10,10,.15)_49%,transparent_57%)] lg:block" />
+        <div className="site-pad relative mx-auto flex max-w-[1600px] flex-col justify-center py-8 text-white md:py-10 lg:min-h-[calc(100svh-72px)] lg:py-12">
+          <div className="max-w-[34rem] lg:w-[38vw]">
+            <p className="eyebrow text-white/85">Girona, Catalonia <span className="ml-3 text-[#e09f3e]">41.9794° N</span></p>
+            <h1 id="home-hero-title" className="mt-5 text-balance text-[clamp(1.875rem,3.4vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.045em] lg:mt-7">
+              I&apos;m Rasmus, and this is where I spend most of my time building, fixing and fine-tuning bikes.
+            </h1>
+            <div className="mt-6 border-t border-white/30 pt-5">
+              <p className="max-w-[26rem] text-base leading-7 text-white/90">Come by, tell me what you&apos;ve got in mind and let&apos;s figure it out over a coffee.</p>
+              <a href={contact.phoneHref} className="button-light mt-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Give me a call <span aria-hidden="true">↘</span></a>
+              <p className="mt-4 text-sm leading-6 text-white/90">Or better yet, <Link to="/contact" className="underline decoration-white/60 underline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">swing by the workshop</Link>. Coffee&apos;s always on.</p>
+            </div>
           </div>
         </div>
       </section>
