@@ -62,7 +62,7 @@ const enquiryFields = [
   { name: "message", label: "What can I help you with?", maxLength: 1500 },
 ] as const;
 
-const enquiryFieldClass = "min-h-11 w-full border border-black/20 bg-white px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-2";
+const enquiryFieldClass = "min-h-12 w-full border border-black/40 bg-white px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-2";
 
 function openWhatsApp(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
@@ -74,6 +74,7 @@ function openWhatsApp(event: FormEvent<HTMLFormElement>) {
     const field = form.elements.namedItem(enquiryFields[missing].name);
     if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
       field.setCustomValidity("Please fill in this field.");
+      field.focus();
       field.reportValidity();
     }
     return;
@@ -90,7 +91,7 @@ export function ContactPage() {
     <div className="mt-[72px] bg-[#f7f6f2]">
       <header id="contact" className="site-pad scroll-mt-24 border-b border-black/15 py-16 md:py-24">
         <div className="mx-auto max-w-[1280px]">
-          <h1 className="text-[clamp(3.5rem,6.8vw,7.75rem)] leading-[.95] tracking-[-0.06em]">Get in touch</h1>
+          <h1 className="text-balance text-[clamp(3rem,6.8vw,7.75rem)] leading-[.95] tracking-[-0.06em]">Get in touch</h1>
           <p className="mt-7 max-w-2xl text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
             Whether you&apos;ve got your new dream-build brewing, a bike that&apos;s giving you trouble or just want to bounce an idea around, I&apos;m always up for a chat.
           </p>
@@ -107,8 +108,8 @@ export function ContactPage() {
             <dl className="mt-8 grid gap-6 border-t border-black/15 pt-6 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2">
               <div><dt className="contact-label text-sm">Find us</dt><dd>{contact.name}<br />{contact.street}<br />{contact.postalCode} {contact.city}, {contact.region}</dd></div>
               <div><dt className="contact-label text-sm">Opening hours</dt><dd>{contact.openingHours.map((hours) => <span className="block" key={hours}>{hours}</span>)}</dd></div>
-              <div><dt className="contact-label text-sm">Phone</dt><dd><a className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.phoneHref}>{contact.phoneDisplay}</a></dd></div>
-              <div><dt className="contact-label text-sm">Email</dt><dd><a className="break-all underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.emailHref}>{contact.email}</a></dd></div>
+              <div><dt className="contact-label text-sm">Phone</dt><dd><a className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={contact.phoneHref}>{contact.phoneDisplay}</a></dd></div>
+              <div><dt className="contact-label text-sm">Email</dt><dd><a className="inline-flex min-h-11 max-w-full items-center underline-offset-4 hover:underline" href={contact.emailHref}><span className="wrap-anywhere">{contact.email}</span></a></dd></div>
             </dl>
             <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4">
               <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.phoneHref}>Call</a>
@@ -132,13 +133,13 @@ export function ContactPage() {
                   <div className={long ? "min-w-0 sm:col-span-2" : "min-w-0"} key={name}>
                     <label className="mb-2 block font-mono text-sm" htmlFor={id}>{label}</label>
                     {long
-                      ? <textarea className={`${enquiryFieldClass} block min-h-28 resize-y`} id={id} name={name} required maxLength={maxLength} onInput={clearError} />
-                      : <input className={enquiryFieldClass} id={id} name={name} type="text" autoComplete={name === "name" ? "name" : undefined} required maxLength={maxLength} onInput={clearError} />}
+                      ? <textarea className={`${enquiryFieldClass} block min-h-32 resize-y`} id={id} name={name} required maxLength={maxLength} onInput={clearError} />
+                      : <input className={enquiryFieldClass} id={id} name={name} type="text" enterKeyHint="next" autoComplete={name === "name" ? "name" : undefined} required maxLength={maxLength} onInput={clearError} />}
                   </div>
                 );
               })}
               <div className="sm:col-span-2">
-                <button className="button-dark max-w-full text-sm focus-visible:outline-2 focus-visible:outline-offset-2" type="submit" aria-describedby="whatsapp-note">
+                <button className="button-dark max-w-full text-sm focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:w-full" type="submit" aria-describedby="whatsapp-note">
                   Open in WhatsApp <span aria-hidden="true">↗</span>
                 </button>
                 <p id="whatsapp-note" className="mt-3 text-sm leading-6 text-[#5a5a5a]">You&apos;ll review and send your message in WhatsApp. Nothing is sent from this site.</p>
@@ -191,9 +192,9 @@ export function HomePage() {
         </div>
       </section>
       <section aria-labelledby="home-builds-title" className="relative bg-[#f7f6f2]">
-        <img className="block aspect-[3/2] w-full bg-[#deddd8] object-cover md:absolute md:inset-0 md:h-full md:object-[center_55%]" src="/images/biciworks-argonaut-27.jpg" width={3000} height={2000} loading="lazy" decoding="async" alt="Rasmus working on a custom Argonaut bike in the BiciWorks workshop" />
-        <div className="site-pad relative mx-auto flex max-w-[1600px] items-center py-12 md:min-h-[clamp(28rem,48vw,48rem)] md:py-16">
-          <div className="max-w-sm md:w-[26vw]">
+        <img className="block aspect-[3/2] w-full bg-[#deddd8] object-cover lg:absolute lg:inset-0 lg:h-full lg:object-[center_50%]" src="/images/biciworks-argonaut-27.jpg" width={3000} height={2000} loading="lazy" decoding="async" alt="Rasmus working on a custom Argonaut bike in the BiciWorks workshop" />
+        <div className="site-pad relative mx-auto flex max-w-[1600px] items-center py-10 lg:min-h-[clamp(28rem,48vw,48rem)] lg:py-16">
+          <div className="max-w-sm lg:w-[26vw]">
             <p className="eyebrow">Custom Builds</p>
             <h2 id="home-builds-title" className="mt-4 text-balance text-3xl leading-tight tracking-[-0.04em] lg:text-4xl xl:text-5xl">Every custom build starts with a good cup of coffee.</h2>
             <div className="mt-2 flex flex-col items-start">
@@ -240,11 +241,11 @@ export function WorkshopServicesPage() {
       <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
         <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
           <p className="eyebrow text-[#9a6a23]">+ Service &amp; Tuning</p>
-          <h1 className="mt-10 text-[clamp(3.7rem,8vw,8.75rem)] leading-[.88] tracking-[-0.065em]">
+          <h1 className="mt-6 text-balance text-[clamp(2.75rem,8vw,8.75rem)] leading-[.98] tracking-[-0.06em] md:mt-10">
             Workshop Services
           </h1>
-          <div className="mt-12 grid gap-7 border-t border-[rgba(20,20,20,.15)] pt-6 md:grid-cols-2 md:gap-12">
-            <h2 className="max-w-lg text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
+          <div className="mt-8 grid gap-5 border-t border-[rgba(20,20,20,.15)] pt-6 md:mt-12 md:grid-cols-2 md:gap-12">
+            <h2 className="max-w-lg text-balance text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
               Every bike gets the same attention.
             </h2>
             <p className="max-w-2xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
@@ -258,11 +259,11 @@ export function WorkshopServicesPage() {
         <div className="mx-auto grid max-w-[1600px] md:grid-cols-3 md:divide-x md:divide-[rgba(20,20,20,.15)]">
           {servicePillars.map(({ tag, copy }) => (
             <article
-              className="border-b border-[rgba(20,20,20,.15)] py-10 last:border-b-0 md:border-b-0 md:px-8 md:py-14 md:first:pl-0 md:last:pr-0"
+              className="border-b border-[rgba(20,20,20,.15)] py-7 last:border-b-0 md:border-b-0 md:px-5 md:py-12 md:first:pl-0 md:last:pr-0 lg:px-8"
               key={tag}
             >
-              <p className="eyebrow min-h-10">{tag}</p>
-              <p className="mt-8 max-w-md text-sm leading-7 text-[#5a5a5a]">{copy}</p>
+              <p className="eyebrow md:min-h-14">{tag}</p>
+              <p className="mt-3 max-w-md text-sm leading-7 text-[#5a5a5a] md:mt-4">{copy}</p>
             </article>
           ))}
         </div>
@@ -272,28 +273,31 @@ export function WorkshopServicesPage() {
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
             <p className="eyebrow">Workshop / In practice</p>
-            <p className="hidden font-mono text-[9px] uppercase tracking-[.14em] text-[#777] sm:block">Girona · 2025</p>
+            <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Girona · 2025</p>
           </div>
-          <div className="grid gap-px overflow-hidden bg-[rgba(20,20,20,.15)] md:grid-cols-[1.65fr_1fr]">
-            <figure className="min-h-[520px] bg-[#deddd8] md:min-h-[820px]">
+          <div className="grid gap-px bg-[rgba(20,20,20,.15)] lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]">
+            <figure className="relative aspect-[3/2] overflow-hidden bg-[#deddd8] lg:aspect-auto">
               <img
-                className="h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-[55%_center]"
                 src="/images/workshop-wheel-truing.jpg"
+                loading="lazy" decoding="async"
                 alt="Mechanic truing an ENVE wheel at the workshop bench"
               />
             </figure>
-            <div className="grid min-h-[700px] gap-px bg-[rgba(20,20,20,.15)] md:min-h-[820px] md:grid-rows-2">
-              <figure className="overflow-hidden bg-[#deddd8]">
+            <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-1">
+              <figure className="relative aspect-[3/2] overflow-hidden bg-[#deddd8] sm:aspect-square lg:aspect-[3/2]">
                 <img
-                  className="h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full object-cover"
                   src="/images/workshop-motion.jpg"
+                  loading="lazy" decoding="async"
                   alt="Bicycle moving in a workstand in black and white"
                 />
               </figure>
-              <figure className="overflow-hidden bg-[#deddd8]">
+              <figure className="relative aspect-[2/3] overflow-hidden bg-[#deddd8] sm:aspect-square lg:aspect-[4/5]">
                 <img
-                  className="h-full w-full object-cover object-center"
+                  className="absolute inset-0 h-full w-full object-cover object-[50%_65%]"
                   src="/images/workshop-bikepacking.jpg"
+                  loading="lazy" decoding="async"
                   alt="Front suspension and bikepacking setup detail"
                 />
               </figure>
@@ -339,11 +343,11 @@ export function CustomBikesPage() {
       <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
         <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
           <p className="eyebrow text-[#9a6a23]">+ Custom Builds</p>
-          <h1 className="mt-10 text-[clamp(3.7rem,8vw,8.75rem)] leading-[.88] tracking-[-0.065em]">
+          <h1 className="mt-6 text-balance text-[clamp(2.75rem,8vw,8.75rem)] leading-[.98] tracking-[-0.06em] md:mt-10">
             Custom Bikes
           </h1>
-          <div className="mt-12 grid gap-7 border-t border-[rgba(20,20,20,.15)] pt-6 md:grid-cols-[.8fr_1.2fr] md:gap-16">
-            <h2 className="max-w-lg text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
+          <div className="mt-8 grid gap-5 border-t border-[rgba(20,20,20,.15)] pt-6 md:mt-12 md:grid-cols-[.8fr_1.2fr] md:gap-10 lg:gap-16">
+            <h2 className="max-w-lg text-balance text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
               Dream builds, done properly.
             </h2>
             <p className="max-w-3xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
@@ -359,7 +363,7 @@ export function CustomBikesPage() {
           <div className="grid grid-cols-2 border-l border-t border-[rgba(20,20,20,.15)] sm:grid-cols-3 lg:grid-cols-5">
             {customPartners.map((partner, index) => (
               <div
-                className="flex min-h-24 items-center justify-center border-b border-r border-[rgba(20,20,20,.15)] px-4 text-center"
+                className="flex min-h-20 items-center justify-center border-b border-r border-[rgba(20,20,20,.15)] px-3 text-center md:min-h-24 md:px-4"
                 key={partner}
               >
                 <span className={`text-[15px] font-semibold tracking-[-.025em] md:text-lg ${index === 1 || index === 5 ? "font-serif italic" : ""}`}>
@@ -375,12 +379,13 @@ export function CustomBikesPage() {
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
             <p className="eyebrow">One bike / Built in Girona</p>
-            <p className="hidden font-mono text-[9px] uppercase tracking-[.14em] text-[#777] sm:block">Argonaut · Custom gravel</p>
+            <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Argonaut · Custom gravel</p>
           </div>
           <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
             <img
               className="h-full w-full object-cover"
               src="/images/custom-argonaut-girona.jpg"
+              loading="lazy" decoding="async"
               alt="Custom Argonaut gravel bike against a Girona graffiti wall"
             />
           </figure>
@@ -389,6 +394,7 @@ export function CustomBikesPage() {
               <img
                 className="h-full w-full object-cover"
                 src="/images/biciworks-argonaut-27.jpg"
+                loading="lazy" decoding="async"
                 alt="Rasmus assembling the custom Argonaut in the BiciWorks workshop"
               />
             </figure>
@@ -396,6 +402,7 @@ export function CustomBikesPage() {
               <img
                 className="h-full w-full object-cover"
                 src="/images/biciworks-argonaut-29.jpg"
+                loading="lazy" decoding="async"
                 alt="BiciWorks workshop window reflection during the custom build"
               />
             </figure>
@@ -427,11 +434,11 @@ export function SocialRidesPage() {
       <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
         <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
           <p className="eyebrow text-[#9a6a23]">+ Community</p>
-          <h1 className="mt-10 text-[clamp(3.7rem,8vw,8.75rem)] leading-[.88] tracking-[-0.065em]">
+          <h1 className="mt-6 text-balance text-[clamp(2.75rem,8vw,8.75rem)] leading-[.98] tracking-[-0.06em] md:mt-10">
             Social Rides
           </h1>
-          <div className="mt-12 grid gap-7 border-t border-[rgba(20,20,20,.15)] pt-6 md:grid-cols-[.9fr_1.1fr] md:gap-16">
-            <h2 className="max-w-xl text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
+          <div className="mt-8 grid gap-5 border-t border-[rgba(20,20,20,.15)] pt-6 md:mt-12 md:grid-cols-[.9fr_1.1fr] md:gap-10 lg:gap-16">
+            <h2 className="max-w-xl text-balance text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
               Good routes, good company, beer or coffee after.
             </h2>
             <p className="max-w-2xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
@@ -445,20 +452,22 @@ export function SocialRidesPage() {
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
             <p className="eyebrow">Out together / Girona</p>
-            <p className="hidden font-mono text-[9px] uppercase tracking-[.14em] text-[#777] sm:block">Gravel · MTB · Road</p>
+            <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Gravel · MTB · Road</p>
           </div>
           <div className="grid gap-8 md:grid-cols-[.82fr_1.18fr] md:gap-5">
             <figure className="aspect-[2/3] overflow-hidden bg-[#deddd8]">
               <img
                 className="h-full w-full object-cover"
                 src="/images/social-gravel-ride.jpg"
+                loading="lazy" decoding="async"
                 alt="Group gravel ride in motion outside Girona"
               />
             </figure>
-            <figure className="aspect-[4/3] overflow-hidden bg-[#deddd8] md:mt-28">
+            <figure className="aspect-[4/3] self-start overflow-hidden bg-[#deddd8] md:mt-12 lg:mt-28">
               <img
                 className="h-full w-full object-cover"
                 src="/images/social-road-shadow.jpg"
+                loading="lazy" decoding="async"
                 alt="High-contrast road cycling shadows in black and white"
               />
             </figure>
@@ -487,7 +496,7 @@ export function AboutPage() {
     <div className="mt-[72px] bg-[#f7f6f2]">
       <header className="site-pad border-b border-[rgba(20,20,20,.15)] py-16 md:py-24">
         <div className="mx-auto max-w-[1280px]">
-          <h1 className="text-[clamp(3.6rem,6.8vw,7.75rem)] leading-[.95] tracking-[-0.06em]">About Me</h1>
+          <h1 className="text-balance text-[clamp(3rem,6.8vw,7.75rem)] leading-[.95] tracking-[-0.06em]">About Me</h1>
           <p className="mt-7 max-w-2xl font-display text-2xl font-medium text-balance tracking-[-0.035em] md:text-4xl">Every Sunday ride starts with a good cup of coffee.</p>
         </div>
       </header>
@@ -540,7 +549,7 @@ export function AboutPage() {
       <section aria-labelledby="about-closing-title" className="site-pad bg-white py-14 md:py-20">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 id="about-closing-title" className="max-w-3xl text-3xl tracking-[-0.045em] md:text-5xl">Every Sunday session ends with a good craft beer!</h2>
+            <h2 id="about-closing-title" className="max-w-3xl text-balance text-3xl tracking-[-0.045em] md:text-5xl">Every Sunday session ends with a good craft beer!</h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[#5a5a5a]">Whether you&apos;ve got a tricky bike problem, an idea for a custom build or just fancy a chat, you&apos;re always welcome to stop by.</p>
           </div>
           <div className="shrink-0"><ArrowLink to="/contact">Get in touch</ArrowLink></div>

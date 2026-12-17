@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { workshopContact } from "./contact";
+import blackWordmark from "../public/logos/biciworks/wordmark-black.svg?raw";
 
 const footerLinks = [
   ["Workshop Services", "/workshop-services"],
@@ -20,8 +21,16 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (hash) window.requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" }));
-    else window.scrollTo(0, 0);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [pathname, hash]);
   return null;
 }
@@ -29,8 +38,30 @@ function ScrollManager() {
 export function Header() {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
   const { pathname, hash } = useLocation();
   useEffect(() => setOpen(false), [pathname, hash]);
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const dismiss = () => setOpen(false);
+    const onOutsidePress = (event: PointerEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) dismiss();
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      menuButton.current?.focus({ preventScroll: true });
+      dismiss();
+    };
+    desktop.addEventListener("change", dismiss);
+    document.addEventListener("pointerdown", onOutsidePress);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      desktop.removeEventListener("change", dismiss);
+      document.removeEventListener("pointerdown", onOutsidePress);
+      document.removeEventListener("keydown", onEscape);
+    };
+  }, [open]);
 
   function closeDrawer() {
     if (open) menuButton.current?.focus({ preventScroll: true });
@@ -38,15 +69,13 @@ export function Header() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-[#f7f6f2]/95 backdrop-blur-md" onKeyDown={(event) => {
-      if (open && event.key === "Escape") closeDrawer();
-    }}>
+    <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-[#f7f6f2]/95 backdrop-blur-md">
       <div className="mx-auto grid h-[72px] max-w-[1600px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-5 md:px-8 lg:px-12">
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
           {primaryLinks.slice(0, 2).map(([label, href]) => <NavLink className={navClass} end to={href} key={href}>{label}</NavLink>)}
         </nav>
         <Link to="/" className="col-start-2 flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-offset-2" aria-label="BiciWorks home" onClick={closeDrawer}>
-          <img className="h-auto w-[132px] lg:w-[148px]" src="/logos/biciworks/wordmark-black.svg" alt="BiciWorks" />
+          <span aria-hidden="true" className="block w-[132px] lg:w-[148px] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: blackWordmark.replace(/<\?xml[^?]*\?>/, "") }} />
         </Link>
         <nav className="hidden items-center justify-end gap-7 lg:flex" aria-label="Secondary navigation">
           <NavLink className={navClass} to="/contact">Contact</NavLink>
@@ -64,9 +93,9 @@ export function Header() {
           if ((event.target as Element).closest("a")) closeDrawer();
         }}>
           {primaryLinks.map(([label, href], index) => (
-            <NavLink className="border-t border-black/10 py-4 text-[22px] font-medium tracking-tight focus-visible:outline-2 focus-visible:-outline-offset-2" end to={href} key={href}><span aria-hidden="true" className="mr-4 font-mono text-[10px] text-[#8a8882]">0{index + 1}</span>{label}</NavLink>
+            <NavLink className="border-t border-black/10 py-4 text-[22px] font-medium tracking-tight focus-visible:outline-2 focus-visible:-outline-offset-2 aria-[current=page]:underline aria-[current=page]:decoration-[#9a6a23] aria-[current=page]:underline-offset-4" end to={href} key={href}><span aria-hidden="true" className="mr-4 font-mono text-xs text-[#5a5a5a]">0{index + 1}</span>{label}</NavLink>
           ))}
-          <a className="border-y border-black/10 py-4 text-[22px] font-medium tracking-tight focus-visible:outline-2 focus-visible:-outline-offset-2" href={workshopContact.phoneHref}><span aria-hidden="true" className="mr-4 font-mono text-[10px] text-[#8a8882]">04</span>Call</a>
+          <a className="border-y border-black/10 py-4 text-[22px] font-medium tracking-tight focus-visible:outline-2 focus-visible:-outline-offset-2" href={workshopContact.phoneHref}><span aria-hidden="true" className="mr-4 font-mono text-xs text-[#5a5a5a]">04</span>Call</a>
         </nav>
       </div>
     </header>
@@ -76,23 +105,23 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="bg-[#141414] text-white">
-      <div className="site-pad mx-auto grid max-w-[1600px] gap-12 py-16 md:grid-cols-3 md:py-20">
+      <div className="site-pad mx-auto grid max-w-[1600px] gap-8 py-12 md:grid-cols-[1fr_1.3fr] md:py-16 lg:grid-cols-3 lg:gap-12 lg:py-20">
         <div>
-          <Link to="/" className="block w-fit">
+          <Link to="/" className="flex min-h-11 w-fit items-center" aria-label="BiciWorks home">
             <img className="h-auto w-[172px]" src="/logos/biciworks/wordmark-white.svg" alt="BiciWorks" />
           </Link>
           <p className="mt-5 max-w-[260px] text-sm leading-6 text-white/55">Custom Builds, Service &amp; Tuning.<br />{workshopContact.city}, {workshopContact.region}.</p>
         </div>
-        <nav className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-white/70">
+        <nav className="grid grid-cols-2 gap-x-4 text-sm text-white/70 [&>a]:flex [&>a]:min-h-11 [&>a]:items-center" aria-label="Footer navigation">
           {footerLinks.map(([label, href]) => <Link className="hover:text-white" to={href} key={href}>{label}</Link>)}
           <Link className="hover:text-white" to="/about">About</Link><Link className="hover:text-white" to="/contact">Contact</Link>
-          <a className="hover:text-white" href={workshopContact.instagramUrl} target="_blank" rel="noreferrer">{workshopContact.instagramHandle}</a>
+          <a className="break-all hover:text-white" href={workshopContact.instagramUrl} target="_blank" rel="noreferrer">{workshopContact.instagramHandle}</a>
         </nav>
-        <div className="md:text-right">
-          <a className="inline-flex rounded-full border border-white/20 px-4 py-2 font-mono text-[11px] tracking-wide text-white/80 transition hover:border-[#e09f3e] hover:text-white" href={workshopContact.mapsUrl} target="_blank" rel="noreferrer"><span className="mr-2 text-[#e09f3e]">★</span> 5.0 on Google</a>
+        <div className="lg:text-right">
+          <a className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 py-2 font-mono text-xs tracking-wide text-white/80 transition hover:border-[#e09f3e] hover:text-white" href={workshopContact.mapsUrl} target="_blank" rel="noreferrer"><span className="mr-2 text-[#e09f3e]">★</span> 5.0 on Google</a>
         </div>
       </div>
-      <div className="site-pad mx-auto flex max-w-[1600px] justify-between border-t border-white/10 py-5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/35"><span>{workshopContact.city} / 41.9794° N</span><span>© {new Date().getFullYear()}</span></div>
+      <div className="site-pad mx-auto flex max-w-[1600px] flex-wrap justify-between gap-2 border-t border-white/10 py-5 font-mono text-xs uppercase tracking-[0.14em] text-white/65"><span>{workshopContact.city} / 41.9794° N</span><span>© {new Date().getFullYear()}</span></div>
     </footer>
   );
 }
