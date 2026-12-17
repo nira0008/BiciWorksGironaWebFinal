@@ -12,3 +12,8 @@ export const pageMetadata = {
     description: "Call BiciWorks Girona, text the workshop on WhatsApp, find us on Instagram, or get directions to Carrer Gaspar i Casal, 2.",
   },
 };
+
+export const notFoundMetadata = {
+  title: "Page Not Found | BiciWorks Girona",
+  description: "This page could not be found. Head back to BiciWorks Girona or get in touch with the workshop.",
+};

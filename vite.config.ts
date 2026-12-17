@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
-import { pageMetadata } from './src/app/page-metadata'
+import { notFoundMetadata, pageMetadata } from './src/app/page-metadata'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -66,14 +66,19 @@ function staticRouteEntries(): Plugin {
         const index = bundle['index.html']
         if (index?.type !== 'asset' || typeof index.source !== 'string') return
         const shell = index.source
-        for (const [route, { title, description }] of Object.entries(pageMetadata)) {
+        const withMetadata = ({ title, description }: typeof notFoundMetadata) => shell
+          .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
+          .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(")/g, (_, prefix, suffix) => `${prefix}${escape(description)}${suffix}`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, (_, prefix, suffix) => `${prefix}${escape(title)}${suffix}`)
+        for (const [route, metadata] of Object.entries(pageMetadata)) {
           if (route === '/') continue
-          const html = shell
-            .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
-            .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(")/g, (_, prefix, suffix) => `${prefix}${escape(description)}${suffix}`)
-            .replace(/(<meta property="og:title" content=")[^"]*(")/, (_, prefix, suffix) => `${prefix}${escape(title)}${suffix}`)
-          this.emitFile({ type: 'asset', fileName: `${route.slice(1)}/index.html`, source: html })
+          this.emitFile({ type: 'asset', fileName: `${route.slice(1)}/index.html`, source: withMetadata(metadata) })
         }
+        const notFound = withMetadata(notFoundMetadata)
+        const source = notFound.includes('<meta name="robots"')
+          ? notFound.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
+          : notFound.replace('</head>', '  <meta name="robots" content="noindex, nofollow">\n</head>')
+        this.emitFile({ type: 'asset', fileName: '404.html', source })
       },
     },
   }

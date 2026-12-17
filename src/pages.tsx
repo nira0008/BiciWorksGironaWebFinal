@@ -175,6 +175,43 @@ export function HomePage() {
   );
 }
 
+export function NotFoundPage() {
+  return (
+    <section className="site-pad mt-[72px] bg-[#f7f6f2] py-12 md:py-16 lg:py-20" aria-labelledby="not-found-title">
+      <div className="mx-auto grid max-w-[1120px] items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-14 lg:gap-20">
+        <div>
+          <p className="eyebrow text-[#80551b]">404 / Page not found</p>
+          <h1 id="not-found-title" className="mt-4 text-balance text-[clamp(3.25rem,7.4vw,7rem)] leading-[.95] tracking-[-0.06em] md:mt-6">
+            Wrong turn.
+          </h1>
+          <p className="mt-5 max-w-sm text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
+            This page isn’t here, but the workshop is. Head back home or get in touch.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-9 [&>.arrow-link]:mt-0">
+            <Link className="button-dark focus-visible:outline-2 focus-visible:outline-offset-2" to="/">
+              Back to home <span aria-hidden="true">→</span>
+            </Link>
+            <ArrowLink to="/contact">Get in touch</ArrowLink>
+          </div>
+        </div>
+        <figure className="w-full max-w-[390px] border border-black/15 bg-white p-2 md:justify-self-end md:p-3">
+          <img
+            className="h-auto w-full bg-[#deddd8]"
+            src="/images/404-terrace-848.webp"
+            srcSet="/images/404-terrace-480.webp 480w, /images/404-terrace-848.webp 848w"
+            sizes="(min-width: 1024px) 366px, (min-width: 768px) 41vw, min(372px, calc(100vw - 58px))"
+            width={848}
+            height={1280}
+            decoding="async"
+            fetchPriority="high"
+            alt="A bottle of alcohol-free beer and two glasses on a sunny café terrace"
+          />
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export function AboutPage() {
   return (
     <div className="mt-[72px] bg-[#f7f6f2]">
