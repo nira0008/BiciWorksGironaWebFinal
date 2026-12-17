@@ -31,23 +31,21 @@ function Photo({ name, large, sizes, ...props }: {
 function HomeCommunity() {
   return (
     <section aria-labelledby="home-community-title" className="site-pad border-y border-black/10 bg-white py-16 md:py-24">
-      <div className="mx-auto max-w-[1320px]">
-        <div className="grid gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-x-8 md:gap-y-8 xl:gap-x-14">
-          <div className="pb-4 md:col-start-1 md:row-start-1 md:pb-0 xl:pt-4">
-            <p className="eyebrow text-[#80551b]">Community / {contact.city}</p>
-            <div className="mt-5 grid max-w-[22ch] gap-4 text-balance font-display text-[clamp(2rem,4.3vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.045em] md:gap-6">
-              <h2 id="home-community-title">Every Sunday ride starts with a good cup of coffee.</h2>
-              <p>Every Sunday session ends with a good craft beer!</p>
-            </div>
+      <div className="mx-auto grid max-w-[1320px] gap-y-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] md:gap-x-8 md:gap-y-8 xl:gap-x-14">
+        <div className="relative z-10 min-w-0 pb-2 md:col-start-2 md:row-start-1 md:py-2 lg:pt-5">
+          <p className="eyebrow text-[#80551b]">Community / {contact.city}</p>
+          <div className="mt-5 grid max-w-[22ch] gap-4 text-balance font-display text-[clamp(2rem,4.3vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.045em] md:gap-6">
+            <h2 id="home-community-title">Every Sunday ride starts with a good cup of coffee.</h2>
+            <p>Every Sunday session ends with a good craft beer!</p>
           </div>
-          <Photo className="aspect-[4/5] w-full self-end bg-[#deddd8] object-cover object-[center_58%] sm:max-md:aspect-[4/3] md:col-start-2 md:row-span-2 md:row-start-1" name="home-ride-in-motion" large={1280} sizes="(min-width: 1440px) 565px, (min-width: 768px) 41vw, 92vw" width={1280} height={1920} alt="A group of cyclists riding close together on a tree-lined path" />
-          <Photo className="h-auto w-full self-end bg-[#deddd8] md:col-start-1 md:row-start-2" name="home-sunday-ride" large={1600} sizes="(min-width: 1440px) 703px, (min-width: 768px) 51vw, 92vw" width={1600} height={1066} alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
-        </div>
-        <div className="mt-8 border-t border-black/15 pt-6 md:mt-10">
-          <a className="button-dark max-sm:w-full focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.instagramUrl} target="_blank" rel="noreferrer">
+          <a className="button-dark mt-6 max-sm:w-full focus-visible:outline-2 focus-visible:outline-offset-2 md:mt-8" href={contact.instagramUrl} target="_blank" rel="noreferrer">
             Follow our rides on Instagram <span aria-hidden="true">↗</span>
           </a>
         </div>
+        <figure className="relative aspect-[4/3] overflow-hidden bg-[#deddd8] md:col-start-1 md:row-span-2 md:row-start-1 md:aspect-auto">
+          <Photo className="absolute inset-0 h-full w-full object-cover object-[center_58%]" name="home-ride-in-motion" large={1280} sizes="(min-width: 1440px) 597px, (min-width: 768px) 42vw, 92vw" width={1280} height={1920} alt="A group of cyclists riding close together on a tree-lined path" />
+        </figure>
+        <Photo className="ml-auto h-auto w-[87%] bg-[#deddd8] md:col-start-2 md:row-start-2 md:w-full" name="home-sunday-ride" large={1600} sizes="(min-width: 1440px) 668px, (min-width: 768px) 49vw, 80vw" width={1600} height={1066} alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
       </div>
     </section>
   );
