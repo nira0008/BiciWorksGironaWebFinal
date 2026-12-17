@@ -42,11 +42,11 @@ function HomeCommunity() {
             Follow our rides on Instagram <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <figure className="relative aspect-[4/3] overflow-hidden bg-[#deddd8] md:col-start-1 md:row-span-2 md:row-start-1 md:aspect-auto">
+        <figure className="relative aspect-[2/3] overflow-hidden bg-[#deddd8] md:col-start-1 md:row-span-2 md:row-start-1 md:aspect-auto">
           <Photo className="absolute inset-0 h-full w-full object-cover object-[center_58%]" name="home-ride-in-motion" large={1280} sizes="(min-width: 1440px) 597px, (min-width: 768px) 42vw, 92vw" width={1280} height={1920} alt="A group of cyclists riding close together on a tree-lined path" />
         </figure>
-        <figure className="min-w-0 max-md:mx-[calc(0px_-_clamp(1.25rem,4vw,4.5rem))] md:col-start-2 md:row-start-2">
-          <Photo className="h-auto w-full bg-[#deddd8]" name="home-sunday-ride" large={1600} sizes="(min-width: 1440px) 668px, (min-width: 768px) 49vw, 100vw" width={1600} height={1066} alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
+        <figure className="min-w-0 md:col-start-2 md:row-start-2">
+          <Photo className="h-auto w-full bg-[#deddd8]" name="home-sunday-ride" large={1600} sizes="(min-width: 1440px) 668px, (min-width: 768px) 49vw, 92vw" width={1600} height={1066} alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
         </figure>
       </div>
     </section>
