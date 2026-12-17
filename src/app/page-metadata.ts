@@ -9,6 +9,6 @@ export const pageMetadata = {
   },
   "/contact": {
     title: "Contact & Directions | BiciWorks Girona",
-    description: "Find the BiciWorks workshop on the map and get directions to Carrer Gaspar i Casal, 2, Girona.",
+    description: "Call BiciWorks Girona, text the workshop on WhatsApp, find us on Instagram, or get directions to Carrer Gaspar i Casal, 2.",
   },
 };

@@ -73,6 +73,12 @@ function HomeContactStrip() {
   );
 }
 
+const contactActions = [
+  { label: "Call", href: contact.phoneHref },
+  { label: "Text on WhatsApp", href: contact.whatsappUrl, external: true },
+  { label: "Instagram", href: contact.instagramUrl, external: true },
+];
+
 export function ContactPage() {
   return (
     <div className="mt-[72px] bg-[#f7f6f2]">
@@ -82,6 +88,19 @@ export function ContactPage() {
           <p className="mt-7 max-w-2xl text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
             Whether you&apos;ve got your new dream-build brewing, a bike that&apos;s giving you trouble or just want to bounce an idea around, I&apos;m always up for a chat.
           </p>
+          <div className="mt-7 grid max-w-xl gap-2 min-[360px]:grid-cols-3">
+            {contactActions.map(({ label, href, external }) => (
+              <a
+                className="contact-button focus-visible:outline-2 focus-visible:outline-offset-2"
+                key={label}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         </div>
       </header>
 
