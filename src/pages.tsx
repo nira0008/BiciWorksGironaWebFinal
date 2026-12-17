@@ -1,3 +1,4 @@
+import type { FormEvent } from "react";
 import { Link } from "react-router";
 import { workshopContact as contact } from "./contact";
 
@@ -55,48 +56,109 @@ function HomeContactStrip() {
   );
 }
 
-function WorkshopLocation({ variant = "home" }: { variant?: "home" | "about" | "contact" }) {
-  const about = variant === "about";
-  const Heading = variant === "contact" ? "h1" : "h2";
-  const NameHeading = variant === "contact" ? "h2" : "h3";
-  const mapHeight = about ? "min-h-[360px] lg:min-h-[560px]" : "min-h-[340px] lg:min-h-[540px]";
-  return (
-    <section id={about ? undefined : "contact"} className="site-pad scroll-mt-24 bg-[#f7f6f2] py-20 md:py-28">
-      <div className="mx-auto max-w-[1600px]">
-        <div className={`mb-9 flex items-end justify-between ${about ? "border-b border-[rgba(20,20,20,.15)] pb-4" : ""}`}>
-          <div><p className="eyebrow">{about ? "Workshop details" : "Contact"} / Location</p><Heading className="mt-4 text-4xl tracking-[-0.045em] md:text-6xl">Visit the workshop</Heading></div>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[.14em] text-[#777] md:block">{contact.city} old town</span>
-        </div>
-        <div className={`border bg-white lg:grid lg:grid-cols-2 ${about ? "border-[rgba(20,20,20,.15)]" : "overflow-hidden rounded-[4px] border-black/10"}`}>
-          <div className={`bg-[#deddd8] ${mapHeight}`}>
-            <iframe title={`Map to ${contact.name}`} className={`h-full w-full grayscale-[85%] ${mapHeight}`} src={contact.mapEmbedUrl} loading="lazy" />
-          </div>
-          <div className={`flex flex-col justify-between p-7 md:p-12 lg:p-14 ${about ? "border-t border-[rgba(20,20,20,.15)] lg:border-l lg:border-t-0" : ""}`}>
-            <div>
-              <p className="eyebrow text-[#e09f3e]">Open weekdays</p>
-              <NameHeading className="mt-7 text-3xl tracking-[-0.035em] md:text-4xl">{contact.name}</NameHeading>
-              <div className="mt-8 grid gap-7 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2">
-                <div><p className="contact-label">Find us</p><p>{contact.street}<br />{contact.postalCode} {contact.city}{!about && `, ${contact.region}`}</p></div>
-                <div><p className="contact-label">Opening hours</p><p>{contact.openingHours.map((hours) => <span className="block" key={hours}>{about ? hours.replace(/–/g, "-") : hours}</span>)}</p></div>
-                <div><p className="contact-label">{about ? "Phone" : "Call"} / WhatsApp</p><a className="hover:text-black" href={contact.phoneHref}>{contact.phoneDisplay}</a></div>
-                <div><p className="contact-label">Email</p><a className="break-all hover:text-black" href={contact.emailHref}>{contact.email}</a></div>
-              </div>
-            </div>
-            <div className="mt-12 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <a className="contact-button" href={contact.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
-              <a className="contact-button" href={contact.phoneHref}>Call</a>
-              <a className="contact-button" href={contact.emailHref}>Email</a>
-              <a className="contact-button" href={contact.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+const enquiryFields = [
+  { name: "name", label: "Name", maxLength: 100 },
+  { name: "riding-style", label: "Riding style", maxLength: 100 },
+  { name: "message", label: "What can I help you with?", maxLength: 1500 },
+] as const;
+
+const enquiryFieldClass = "min-h-11 w-full border border-black/20 bg-white px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-2";
+
+function openWhatsApp(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const values = enquiryFields.map(({ name }) => String(data.get(name) ?? "").trim());
+  const missing = values.findIndex((value) => !value);
+  if (missing !== -1) {
+    const field = form.elements.namedItem(enquiryFields[missing].name);
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+      field.setCustomValidity("Please fill in this field.");
+      field.reportValidity();
+    }
+    return;
+  }
+  const [name, ridingStyle, message] = values;
+  const draft = `Hi Rasmus,\n\nName: ${name}\nRiding style: ${ridingStyle}\n\nWhat can I help you with?\n${message}`;
+  window.open(`${contact.whatsappUrl}?text=${encodeURIComponent(draft)}`, "_blank", "noopener,noreferrer");
 }
 
 export function ContactPage() {
-  return <div className="mt-[72px]"><WorkshopLocation variant="contact" /></div>;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${contact.street}, ${contact.postalCode} ${contact.city}`)}`;
+
+  return (
+    <div className="mt-[72px] bg-[#f7f6f2]">
+      <header id="contact" className="site-pad scroll-mt-24 border-b border-black/15 py-16 md:py-24">
+        <div className="mx-auto max-w-[1280px]">
+          <h1 className="text-[clamp(3.5rem,6.8vw,7.75rem)] leading-[.95] tracking-[-0.06em]">Get in touch</h1>
+          <p className="mt-7 max-w-2xl text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
+            Whether you&apos;ve got your new dream-build brewing, a bike that&apos;s giving you trouble or just want to bounce an idea around, I&apos;m always up for a chat.
+          </p>
+        </div>
+      </header>
+
+      <div className="site-pad bg-white">
+        <div className="mx-auto grid max-w-[1280px] divide-y divide-black/15 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <section aria-labelledby="contact-details-title" className="min-w-0 py-12 md:py-16 lg:pr-12">
+            <h2 id="contact-details-title" className="text-3xl tracking-[-0.035em] md:text-4xl">Drop by or reach out</h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-[#5a5a5a]">
+              Rain or shine, I&apos;m in the shop from 9–5. Coffee&apos;s on, so swing by for a chat. Not in Girona? Give me a call or drop me a message on WhatsApp.
+            </p>
+            <dl className="mt-8 grid gap-6 border-t border-black/15 pt-6 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2">
+              <div><dt className="contact-label text-sm">Find us</dt><dd>{contact.name}<br />{contact.street}<br />{contact.postalCode} {contact.city}, {contact.region}</dd></div>
+              <div><dt className="contact-label text-sm">Opening hours</dt><dd>{contact.openingHours.map((hours) => <span className="block" key={hours}>{hours}</span>)}</dd></div>
+              <div><dt className="contact-label text-sm">Phone</dt><dd><a className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.phoneHref}>{contact.phoneDisplay}</a></dd></div>
+              <div><dt className="contact-label text-sm">Email</dt><dd><a className="break-all underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.emailHref}>{contact.email}</a></dd></div>
+            </dl>
+            <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.phoneHref}>Call</a>
+              <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
+              <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.emailHref}>Email</a>
+              <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>
+            </div>
+          </section>
+
+          <section aria-labelledby="contact-enquiry-title" className="min-w-0 py-12 md:py-16 lg:pl-12">
+            <h2 id="contact-enquiry-title" className="text-3xl tracking-[-0.035em] md:text-4xl">Send a message</h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-[#5a5a5a]">
+              Tell me a little about what you&apos;re looking for, what kind of riding you do or what you&apos;ve got in mind. We can take it from there and figure things out together. I love talking bikes, sharing ideas and finding solutions to whatever comes through the workshop door.
+            </p>
+            <form className="mt-8 grid gap-5 sm:grid-cols-2" onSubmit={openWhatsApp}>
+              {enquiryFields.map(({ name, label, maxLength }) => {
+                const long = name === "message";
+                const id = `enquiry-${name}`;
+                const clearError = (event: FormEvent<HTMLInputElement | HTMLTextAreaElement>) => event.currentTarget.setCustomValidity("");
+                return (
+                  <div className={long ? "min-w-0 sm:col-span-2" : "min-w-0"} key={name}>
+                    <label className="mb-2 block font-mono text-sm" htmlFor={id}>{label}</label>
+                    {long
+                      ? <textarea className={`${enquiryFieldClass} block min-h-28 resize-y`} id={id} name={name} required maxLength={maxLength} onInput={clearError} />
+                      : <input className={enquiryFieldClass} id={id} name={name} type="text" autoComplete={name === "name" ? "name" : undefined} required maxLength={maxLength} onInput={clearError} />}
+                  </div>
+                );
+              })}
+              <div className="sm:col-span-2">
+                <button className="button-dark max-w-full text-sm focus-visible:outline-2 focus-visible:outline-offset-2" type="submit" aria-describedby="whatsapp-note">
+                  Open in WhatsApp <span aria-hidden="true">↗</span>
+                </button>
+                <p id="whatsapp-note" className="mt-3 text-sm leading-6 text-[#5a5a5a]">You&apos;ll review and send your message in WhatsApp. Nothing is sent from this site.</p>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <section aria-labelledby="contact-map-title" className="site-pad border-t border-black/15 py-12 md:py-16">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4">
+            <h2 id="contact-map-title" className="text-2xl tracking-[-0.035em] md:text-3xl">Find the workshop</h2>
+            <a className="arrow-link mt-0 min-h-11 text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={directionsUrl} target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+          </div>
+          <iframe title={`Map to ${contact.name}`} className="block h-[340px] w-full border border-black/15 bg-[#deddd8] grayscale-[85%] md:h-[440px]" src={contact.mapEmbedUrl} loading="lazy" />
+        </div>
+      </section>
+    </div>
+  );
 }
 
 export function HomePage() {
