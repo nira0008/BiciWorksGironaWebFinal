@@ -216,9 +216,8 @@ export function HomePage() {
         </div>
       </section>
       <section aria-labelledby="home-builds-title" className="relative bg-[#f7f6f2]">
-        <Photo className="block aspect-[4/3] w-full bg-[#23201e] object-cover object-[85%_center] sm:aspect-[3/2] lg:absolute lg:inset-0 lg:h-full lg:object-center" name="home-custom-build-argonaut" large={1920} sizes="100vw" width={1920} height={1280} alt="A custom Argonaut gravel bike resting against a colourful graffiti wall" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(12,10,9,.60),rgba(12,10,9,.42)_32%,transparent_59%)] lg:block" />
-        <div className="site-pad relative mx-auto flex max-w-[1600px] items-center py-10 lg:min-h-[clamp(28rem,48vw,48rem)] lg:py-16 lg:text-white [&_.arrow-link]:lg:border-white/65">
+        <Photo className="block aspect-[4/3] w-full bg-[#deddd8] object-cover object-right sm:aspect-[3/2] lg:absolute lg:inset-0 lg:h-full lg:object-[center_65%]" name="custom-build-workshop" large={1920} sizes="100vw" width={1920} height={1280} alt="Rasmus working on a custom Argonaut gravel bike in a repair stand at the BiciWorks workshop" />
+        <div className="site-pad relative mx-auto flex max-w-[1600px] items-center py-10 lg:min-h-[clamp(28rem,48vw,48rem)] lg:py-16">
           <div className="max-w-sm lg:w-[26vw]">
             <p className="eyebrow">Custom Builds</p>
             <h2 id="home-builds-title" className="mt-4 text-balance text-3xl leading-tight tracking-[-0.04em] lg:text-4xl xl:text-5xl">Every custom build starts with a good cup of coffee.</h2>
