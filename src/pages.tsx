@@ -245,19 +245,6 @@ export function HomePage() {
   );
 }
 
-const customPartners = [
-  "Argonaut",
-  "Belle Cycles",
-  "Pivot",
-  "FiftyOne",
-  "ENVE",
-  "CeramicSpeed",
-  "Rizzo",
-  "Industry Nine",
-  "Hope",
-  "Cast",
-];
-
 export function CustomBikesPage() {
   return (
     <div className="mt-[72px] bg-[#f7f6f2]">
@@ -278,25 +265,7 @@ export function CustomBikesPage() {
         </div>
       </header>
 
-      <section aria-labelledby="custom-partners" className="site-pad py-14 md:py-20">
-        <div className="mx-auto max-w-[1600px]">
-          <h2 id="custom-partners" className="eyebrow mb-6">Frame &amp; Component Partners</h2>
-          <ul role="list" className="grid grid-cols-2 border-l border-t border-[rgba(20,20,20,.15)] sm:grid-cols-3 lg:grid-cols-5">
-            {customPartners.map((partner, index) => (
-              <li
-                className="flex min-h-20 items-center justify-center border-b border-r border-[rgba(20,20,20,.15)] px-3 text-center md:min-h-24 md:px-4"
-                key={partner}
-              >
-                <span className={`text-[15px] font-semibold tracking-[-.025em] md:text-lg ${index === 1 || index === 5 ? "font-serif italic" : ""}`}>
-                  {partner}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section aria-labelledby="custom-gallery" className="site-pad border-t border-[rgba(20,20,20,.15)] py-20 md:py-28">
+      <section aria-labelledby="custom-gallery" className="site-pad py-20 md:py-28">
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
             <h2 id="custom-gallery" className="eyebrow">One bike / Built in Girona</h2>
