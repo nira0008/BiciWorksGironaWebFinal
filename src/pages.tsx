@@ -6,6 +6,28 @@ function ArrowLink({ to, children }: { to: string; children: React.ReactNode }) 
   return <Link className="arrow-link min-h-11 text-sm focus-visible:outline-2 focus-visible:outline-offset-2" to={to}>{children}<span aria-hidden="true">→</span></Link>;
 }
 
+function Photo({ name, large, sizes, ...props }: {
+  name: string;
+  large: number;
+  sizes: string;
+  className: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}) {
+  const path = `/images/${name}`;
+  return (
+    <img
+      {...props}
+      src={`${path}-${large}.webp`}
+      srcSet={`${path}-768.webp 768w, ${path}-${large}.webp ${large}w`}
+      sizes={sizes}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
 function RideInstagramLink() {
   return (
     <a className="button-dark max-w-full focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.instagramUrl} target="_blank" rel="noreferrer">
@@ -19,7 +41,7 @@ function HomeCommunity() {
     <section aria-labelledby="home-community-title" className="site-pad border-y border-black/10 bg-white py-16 md:py-24">
       <div className="mx-auto max-w-[1600px]">
         <p className="eyebrow mb-5">Community / {contact.city}</p>
-        <img className="h-auto w-full bg-[#deddd8]" src="/images/home-sunday-ride.webp" width={2048} height={1365} loading="lazy" decoding="async" alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
+        <Photo className="h-auto w-full bg-[#deddd8]" name="home-sunday-ride" large={1600} sizes="(min-width: 1744px) 1600px, 92vw" width={1600} height={1066} alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
         <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 lg:items-end">
           <div>
             <h2 id="home-community-title" className="text-3xl leading-tight tracking-[-0.04em] md:text-4xl">Every Sunday ride starts with a good cup of coffee.</h2>
@@ -192,7 +214,7 @@ export function HomePage() {
         </div>
       </section>
       <section aria-labelledby="home-builds-title" className="relative bg-[#f7f6f2]">
-        <img className="block aspect-[3/2] w-full bg-[#deddd8] object-cover lg:absolute lg:inset-0 lg:h-full lg:object-[center_50%]" src="/images/biciworks-argonaut-27.jpg" width={3000} height={2000} loading="lazy" decoding="async" alt="Rasmus working on a custom Argonaut bike in the BiciWorks workshop" />
+        <Photo className="block aspect-[3/2] w-full bg-[#deddd8] object-cover lg:absolute lg:inset-0 lg:h-full lg:object-[center_50%]" name="biciworks-argonaut-27" large={1920} sizes="100vw" width={1920} height={1280} alt="Rasmus working on a custom Argonaut bike in the BiciWorks workshop" />
         <div className="site-pad relative mx-auto flex max-w-[1600px] items-center py-10 lg:min-h-[clamp(28rem,48vw,48rem)] lg:py-16">
           <div className="max-w-sm lg:w-[26vw]">
             <p className="eyebrow">Custom Builds</p>
@@ -206,7 +228,7 @@ export function HomePage() {
       </section>
       <section aria-labelledby="home-rasmus-title" className="site-pad border-t border-black/10 bg-[#f7f6f2] py-16 md:py-24">
         <div className="mx-auto grid max-w-[1600px] items-center gap-8 md:grid-cols-2 lg:gap-16">
-          <img className="aspect-[3/2] w-full bg-[#222] object-cover" src="/images/biciworks-brake-service.jpg" width={4944} height={3296} loading="lazy" decoding="async" alt="Black-and-white motion photograph of Rasmus working beside a bike in the workshop" />
+          <Photo className="aspect-[3/2] w-full bg-[#222] object-cover" name="biciworks-brake-service" large={1280} sizes="(min-width: 1744px) 768px, (min-width: 768px) 46vw, calc(100vw - 40px)" width={1280} height={853} alt="Black-and-white motion photograph of Rasmus working beside a bike in the workshop" />
           <div>
             <h2 id="home-rasmus-title" className="text-4xl tracking-[-0.045em] md:text-5xl">Meet Rasmus</h2>
             <p className="mt-4 text-base leading-7 text-[#5a5a5a]">Professional mechanic since 2013. Danish roots, Girona workshop.</p>
@@ -255,50 +277,51 @@ export function WorkshopServicesPage() {
         </div>
       </header>
 
-      <section className="site-pad border-b border-[rgba(20,20,20,.15)]">
+      <section aria-labelledby="workshop-offerings" className="site-pad border-b border-[rgba(20,20,20,.15)]">
+        <h2 id="workshop-offerings" className="sr-only">What the workshop offers</h2>
         <div className="mx-auto grid max-w-[1600px] md:grid-cols-3 md:divide-x md:divide-[rgba(20,20,20,.15)]">
           {servicePillars.map(({ tag, copy }) => (
             <article
               className="border-b border-[rgba(20,20,20,.15)] py-7 last:border-b-0 md:border-b-0 md:px-5 md:py-12 md:first:pl-0 md:last:pr-0 lg:px-8"
               key={tag}
             >
-              <p className="eyebrow md:min-h-14">{tag}</p>
+              <h3 className="eyebrow md:min-h-14">{tag}</h3>
               <p className="mt-3 max-w-md text-sm leading-7 text-[#5a5a5a] md:mt-4">{copy}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="site-pad py-20 md:py-28">
+      <section aria-labelledby="workshop-gallery" className="site-pad py-20 md:py-28">
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
-            <p className="eyebrow">Workshop / In practice</p>
+            <h2 id="workshop-gallery" className="eyebrow">Workshop / In practice</h2>
             <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Girona · 2025</p>
           </div>
           <div className="grid gap-px bg-[rgba(20,20,20,.15)] lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]">
             <figure className="relative aspect-[3/2] overflow-hidden bg-[#deddd8] lg:aspect-auto">
-              <img
+              <Photo
                 className="absolute inset-0 h-full w-full object-cover object-[55%_center]"
-                src="/images/workshop-wheel-truing.jpg"
-                loading="lazy" decoding="async"
+                name="workshop-wheel-truing" large={1600}
+                sizes="(min-width: 1744px) 1039px, (min-width: 1024px) 60vw, 92vw"
                 alt="Mechanic truing an ENVE wheel at the workshop bench"
               />
             </figure>
             <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-1">
               <figure className="relative aspect-[3/2] overflow-hidden bg-[#deddd8] sm:aspect-square lg:aspect-[3/2]">
-                <img
+                <Photo
                   className="absolute inset-0 h-full w-full object-cover"
-                  src="/images/workshop-motion.jpg"
-                  loading="lazy" decoding="async"
-                  alt="Bicycle moving in a workstand in black and white"
+                  name="workshop-motion" large={1200}
+                  sizes="(min-width: 1744px) 561px, (min-width: 1024px) 33vw, (min-width: 640px) 46vw, 92vw"
+                  alt="Black-and-white motion blur of a bicycle wheel beside the BiciWorks workshop bench"
                 />
               </figure>
               <figure className="relative aspect-[2/3] overflow-hidden bg-[#deddd8] sm:aspect-square lg:aspect-[4/5]">
-                <img
+                <Photo
                   className="absolute inset-0 h-full w-full object-cover object-[50%_65%]"
-                  src="/images/workshop-bikepacking.jpg"
-                  loading="lazy" decoding="async"
-                  alt="Front suspension and bikepacking setup detail"
+                  name="workshop-bikepacking" large={1200}
+                  sizes="(min-width: 1744px) 561px, (min-width: 1024px) 33vw, (min-width: 640px) 46vw, 92vw"
+                  alt="Front wheel, suspension fork and handlebar bag on a bikepacking bike"
                 />
               </figure>
             </div>
@@ -357,52 +380,49 @@ export function CustomBikesPage() {
         </div>
       </header>
 
-      <section className="site-pad py-14 md:py-20">
+      <section aria-labelledby="custom-partners" className="site-pad py-14 md:py-20">
         <div className="mx-auto max-w-[1600px]">
-          <p className="eyebrow mb-6">Frame &amp; Component Partners</p>
-          <div className="grid grid-cols-2 border-l border-t border-[rgba(20,20,20,.15)] sm:grid-cols-3 lg:grid-cols-5">
+          <h2 id="custom-partners" className="eyebrow mb-6">Frame &amp; Component Partners</h2>
+          <ul role="list" className="grid grid-cols-2 border-l border-t border-[rgba(20,20,20,.15)] sm:grid-cols-3 lg:grid-cols-5">
             {customPartners.map((partner, index) => (
-              <div
+              <li
                 className="flex min-h-20 items-center justify-center border-b border-r border-[rgba(20,20,20,.15)] px-3 text-center md:min-h-24 md:px-4"
                 key={partner}
               >
                 <span className={`text-[15px] font-semibold tracking-[-.025em] md:text-lg ${index === 1 || index === 5 ? "font-serif italic" : ""}`}>
                   {partner}
                 </span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="site-pad border-t border-[rgba(20,20,20,.15)] py-20 md:py-28">
+      <section aria-labelledby="custom-gallery" className="site-pad border-t border-[rgba(20,20,20,.15)] py-20 md:py-28">
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
-            <p className="eyebrow">One bike / Built in Girona</p>
+            <h2 id="custom-gallery" className="eyebrow">One bike / Built in Girona</h2>
             <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Argonaut · Custom gravel</p>
           </div>
           <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
-            <img
+            <Photo
               className="h-full w-full object-cover"
-              src="/images/custom-argonaut-girona.jpg"
-              loading="lazy" decoding="async"
+              name="custom-argonaut-girona" large={1600} sizes="(min-width: 1744px) 1600px, 92vw"
               alt="Custom Argonaut gravel bike against a Girona graffiti wall"
             />
           </figure>
           <div className="mt-px grid gap-px bg-[rgba(20,20,20,.15)] md:grid-cols-2">
             <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
-              <img
+              <Photo
                 className="h-full w-full object-cover"
-                src="/images/biciworks-argonaut-27.jpg"
-                loading="lazy" decoding="async"
+                name="biciworks-argonaut-27" large={1920} sizes="(min-width: 1744px) 800px, (min-width: 768px) 46vw, 92vw"
                 alt="Rasmus assembling the custom Argonaut in the BiciWorks workshop"
               />
             </figure>
             <figure className="aspect-[3/2] overflow-hidden bg-[#deddd8]">
-              <img
+              <Photo
                 className="h-full w-full object-cover"
-                src="/images/biciworks-argonaut-29.jpg"
-                loading="lazy" decoding="async"
+                name="biciworks-argonaut-29" large={1280} sizes="(min-width: 1744px) 800px, (min-width: 768px) 46vw, 92vw"
                 alt="BiciWorks workshop window reflection during the custom build"
               />
             </figure>
@@ -448,26 +468,24 @@ export function SocialRidesPage() {
         </div>
       </header>
 
-      <section className="site-pad py-20 md:py-28">
+      <section aria-labelledby="rides-gallery" className="site-pad py-20 md:py-28">
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
-            <p className="eyebrow">Out together / Girona</p>
+            <h2 id="rides-gallery" className="eyebrow">Out together / Girona</h2>
             <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Gravel · MTB · Road</p>
           </div>
           <div className="grid gap-8 md:grid-cols-[.82fr_1.18fr] md:gap-5">
             <figure className="aspect-[2/3] overflow-hidden bg-[#deddd8]">
-              <img
+              <Photo
                 className="h-full w-full object-cover"
-                src="/images/social-gravel-ride.jpg"
-                loading="lazy" decoding="async"
+                name="social-gravel-ride" large={1200} sizes="(min-width: 1744px) 648px, (min-width: 768px) 38vw, 92vw"
                 alt="Group gravel ride in motion outside Girona"
               />
             </figure>
             <figure className="aspect-[4/3] self-start overflow-hidden bg-[#deddd8] md:mt-12 lg:mt-28">
-              <img
+              <Photo
                 className="h-full w-full object-cover"
-                src="/images/social-road-shadow.jpg"
-                loading="lazy" decoding="async"
+                name="social-road-shadow" large={1440} sizes="(min-width: 1744px) 933px, (min-width: 768px) 54vw, 92vw"
                 alt="High-contrast road cycling shadows in black and white"
               />
             </figure>
@@ -538,7 +556,7 @@ export function AboutPage() {
             </p>
           </div>
           <figure className="my-8 md:my-12">
-            <img className="h-auto w-full bg-[#deddd8]" src="/images/about-rasmus-coffee.jpg" width={2000} height={1334} loading="lazy" decoding="async" alt="Rasmus pouring filter coffee in the morning sun inside BiciWorks" />
+            <Photo className="h-auto w-full bg-[#deddd8]" name="about-rasmus-coffee" large={1600} sizes="(min-width: 1400px) 1280px, 92vw" width={1600} height={1067} alt="Rasmus pouring filter coffee in the morning sun inside BiciWorks" />
           </figure>
           <p className="mx-auto max-w-2xl text-base leading-7 text-[#5a5a5a] md:text-lg md:leading-8">
             I wanted the shop to be more than just a workshop. Somewhere you can bring your bike, ask questions, share a coffee or simply drop by for a chat. And speaking of coffee, every custom build starts with one. Always served black, of course. I&apos;m from Jutland, after all.
@@ -555,24 +573,6 @@ export function AboutPage() {
           <div className="shrink-0"><ArrowLink to="/contact">Get in touch</ArrowLink></div>
         </div>
       </section>
-    </div>
-  );
-}
-
-type InnerPageProps = { eyebrow: string; title: string; intro: string; image: string; items: [string, string][] };
-
-export function InnerPage({ eyebrow, title, intro, image, items }: InnerPageProps) {
-  return (
-    <div className="mt-[72px] bg-[#f7f6f2]">
-      <section className="site-pad mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-32">
-        <p className="eyebrow">{eyebrow}</p>
-        <div className="mt-10 grid gap-8 md:grid-cols-2 md:items-end"><h1 className="max-w-3xl text-[clamp(3.5rem,7vw,7.5rem)] leading-[.92] tracking-[-0.06em]">{title}</h1><p className="max-w-xl text-lg leading-8 text-[#5a5a5a] md:ml-auto">{intro}</p></div>
-      </section>
-      <div className="site-pad mx-auto max-w-[1600px]"><img className="h-[55vh] min-h-[440px] w-full rounded-[4px] object-cover" src={image} alt="" /></div>
-      <section className="site-pad mx-auto grid max-w-[1600px] gap-10 py-20 md:grid-cols-3 md:py-28">
-        {items.map(([title, copy], index) => <article className="border-t border-black/20 pt-5" key={title}><p className="font-mono text-[10px] text-[#9a6a23]">0{index + 1}</p><h2 className="mt-8 text-2xl tracking-[-0.03em]">{title}</h2><p className="mt-4 max-w-sm text-sm leading-6 text-[#5a5a5a]">{copy}</p></article>)}
-      </section>
-      <section className="site-pad bg-white py-16 md:py-20"><div className="mx-auto flex max-w-[1600px] flex-col gap-6 md:flex-row md:items-center md:justify-between"><h2 className="text-3xl tracking-[-0.04em] md:text-5xl">Start a conversation.</h2><Link className="button-dark" to="/contact">Contact the workshop <span>→</span></Link></div></section>
     </div>
   );
 }

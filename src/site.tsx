@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useMatches, useNavigationType } from "react-router";
 import { workshopContact } from "./contact";
 import blackWordmark from "../public/logos/biciworks/wordmark-black.svg?raw";
 
@@ -18,20 +18,32 @@ const primaryLinks = [
 const navClass = ({ isActive }: { isActive: boolean }) =>
   `nav-link inline-flex min-h-11 items-center after:bottom-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 ${isActive ? "active" : ""}`;
 
-function ScrollManager() {
-  const { pathname, hash } = useLocation();
+function RouteChange() {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const matches = useMatches();
+  const metadata = matches.at(-1)?.handle as { title: string; description: string } | undefined;
+  const previousPath = useRef(location.pathname);
+
   useEffect(() => {
-    if (!hash) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-      return;
+    if (!metadata) return;
+    document.title = metadata.title;
+    let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!description) {
+      description = document.createElement("meta");
+      description.name = "description";
+      document.head.append(description);
     }
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById(hash.slice(1))?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [pathname, hash]);
+    description.content = metadata.description;
+  }, [metadata]);
+
+  useEffect(() => {
+    if (previousPath.current !== location.pathname && navigationType !== "POP" && !location.hash) {
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+    }
+    previousPath.current = location.pathname;
+  }, [location, navigationType]);
+
   return null;
 }
 
@@ -108,7 +120,7 @@ export function Footer() {
       <div className="site-pad mx-auto grid max-w-[1600px] gap-8 py-12 md:grid-cols-[1fr_1.3fr] md:py-16 lg:grid-cols-3 lg:gap-12 lg:py-20">
         <div>
           <Link to="/" className="flex min-h-11 w-fit items-center" aria-label="BiciWorks home">
-            <img className="h-auto w-[172px]" src="/logos/biciworks/wordmark-white.svg" alt="BiciWorks" />
+            <img className="h-auto w-[172px]" src="/logos/biciworks/wordmark-white.svg" width={172} height={24} loading="lazy" decoding="async" alt="BiciWorks" />
           </Link>
           <p className="mt-5 max-w-[260px] text-sm leading-6 text-white/55">Custom Builds, Service &amp; Tuning.<br />{workshopContact.city}, {workshopContact.region}.</p>
         </div>
@@ -127,5 +139,26 @@ export function Footer() {
 }
 
 export function SiteLayout() {
-  return <><ScrollManager /><Header /><main><Outlet /></main><Footer /></>;
+  return (
+    <>
+      <RouteChange />
+      <ScrollRestoration />
+      <a
+        className="fixed left-4 top-3 z-[60] flex min-h-11 items-center bg-white px-4 [&:not(:focus)]:sr-only"
+        href="#main-content"
+        onClick={(event) => {
+          const main = document.getElementById("main-content");
+          if (!main) return;
+          event.preventDefault();
+          main.focus({ preventScroll: true });
+          window.scrollTo(0, 0);
+        }}
+      >
+        Skip to main content
+      </a>
+      <Header />
+      <main id="main-content" tabIndex={-1} className="focus:outline-none"><Outlet /></main>
+      <Footer />
+    </>
+  );
 }

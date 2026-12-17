@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
+import { pageMetadata } from './src/app/page-metadata'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -21,7 +22,8 @@ export default defineConfig(({ mode }) => {
     plugins: [
 react(),
       tailwindcss(),
-      figmaSiteConfiguration(siteConfiguration),
+      figmaSiteConfiguration({ ...siteConfiguration, ...pageMetadata['/'] }),
+      staticRouteEntries(),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),
       figmaMissedUpdateReload(),
@@ -51,6 +53,31 @@ react(),
     },
   }
 })
+
+/** Give each client route an HTML entry and metadata on static hosting. */
+function staticRouteEntries(): Plugin {
+  const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  return {
+    name: 'biciworks-static-route-entries',
+    apply: 'build',
+    generateBundle: {
+      order: 'post',
+      handler(_, bundle) {
+        const index = bundle['index.html']
+        if (index?.type !== 'asset' || typeof index.source !== 'string') return
+        const shell = index.source
+        for (const [route, { title, description }] of Object.entries(pageMetadata)) {
+          if (route === '/') continue
+          const html = shell
+            .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`)
+            .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(")/g, (_, prefix, suffix) => `${prefix}${escape(description)}${suffix}`)
+            .replace(/(<meta property="og:title" content=")[^"]*(")/, (_, prefix, suffix) => `${prefix}${escape(title)}${suffix}`)
+          this.emitFile({ type: 'asset', fileName: `${route.slice(1)}/index.html`, source: html })
+        }
+      },
+    },
+  }
+}
 
 type FigmaSiteConfiguration = {
   title?: string
