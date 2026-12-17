@@ -379,12 +379,7 @@ export function SocialRidesPage() {
 export function AboutPage() {
   return (
     <div className="mt-[72px] bg-[#f7f6f2]">
-      <header className="site-pad border-b border-[rgba(20,20,20,.15)] py-16 md:py-24">
-        <div className="mx-auto max-w-[1280px]">
-          <h1 className="text-balance text-[clamp(3rem,6.8vw,7.75rem)] leading-[.95] tracking-[-0.06em]">About Me</h1>
-          <p className="mt-7 max-w-2xl font-display text-2xl font-medium text-balance tracking-[-0.035em] md:text-4xl">From racing in Denmark to building bikes in Girona.</p>
-        </div>
-      </header>
+      <h1 className="sr-only">About Rasmus</h1>
 
       <section aria-labelledby="about-roots-title" className="site-pad border-b border-[rgba(20,20,20,.15)] py-14 md:py-20">
         <div className="mx-auto grid max-w-[1280px] items-center gap-8 md:grid-cols-[1.2fr_.8fr] lg:gap-20">
