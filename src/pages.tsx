@@ -382,7 +382,7 @@ export function AboutPage() {
       <header className="site-pad border-b border-[rgba(20,20,20,.15)] py-16 md:py-24">
         <div className="mx-auto max-w-[1280px]">
           <h1 className="text-balance text-[clamp(3rem,6.8vw,7.75rem)] leading-[.95] tracking-[-0.06em]">About Me</h1>
-          <p className="mt-7 max-w-2xl font-display text-2xl font-medium text-balance tracking-[-0.035em] md:text-4xl">Every Sunday ride starts with a good cup of coffee.</p>
+          <p className="mt-7 max-w-2xl font-display text-2xl font-medium text-balance tracking-[-0.035em] md:text-4xl">From racing in Denmark to building bikes in Girona.</p>
         </div>
       </header>
 
@@ -431,13 +431,10 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="about-closing-title" className="site-pad bg-white py-14 md:py-20">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 id="about-closing-title" className="max-w-3xl text-balance text-3xl tracking-[-0.045em] md:text-5xl">Every Sunday session ends with a good craft beer!</h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-[#5a5a5a]">Whether you&apos;ve got a tricky bike problem, an idea for a custom build or just fancy a chat, you&apos;re always welcome to stop by.</p>
-          </div>
-          <div className="shrink-0"><ArrowLink to="/contact">Get in touch</ArrowLink></div>
+      <section aria-label="Visit the workshop" className="site-pad bg-white py-14 md:py-20">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-2xl text-base leading-7 text-[#5a5a5a]">Whether you&apos;ve got a tricky bike problem, an idea for a custom build or just fancy a chat, you&apos;re always welcome to stop by.</p>
+          <div className="shrink-0 [&>.arrow-link]:mt-0"><ArrowLink to="/contact">Get in touch</ArrowLink></div>
         </div>
       </section>
     </div>
