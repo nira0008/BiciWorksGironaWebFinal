@@ -28,14 +28,6 @@ function Photo({ name, large, sizes, ...props }: {
   );
 }
 
-function RideInstagramLink() {
-  return (
-    <a className="button-dark max-w-full focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.instagramUrl} target="_blank" rel="noreferrer">
-      Follow our rides on Instagram <span aria-hidden="true">↗</span>
-    </a>
-  );
-}
-
 function HomeCommunity() {
   return (
     <section aria-labelledby="home-community-title" className="site-pad border-y border-black/10 bg-white py-16 md:py-24">
@@ -43,19 +35,18 @@ function HomeCommunity() {
         <div className="grid gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-x-8 md:gap-y-8 xl:gap-x-14">
           <div className="pb-4 md:col-start-1 md:row-start-1 md:pb-0 xl:pt-4">
             <p className="eyebrow text-[#80551b]">Community / {contact.city}</p>
-            <h2 id="home-community-title" className="mt-5 max-w-[19ch] text-balance text-[clamp(2rem,4.3vw,3.75rem)] leading-[1.04] tracking-[-0.045em]">
-              Every Sunday ride starts with a good cup of coffee.
-            </h2>
-            <p className="mt-4 max-w-[31ch] text-pretty font-display text-xl font-medium leading-tight tracking-[-0.025em] text-[#5a5a5a] md:mt-6 md:text-2xl">
-              Every Sunday session ends with a good craft beer!
-            </p>
+            <div className="mt-5 grid max-w-[22ch] gap-4 text-balance font-display text-[clamp(2rem,4.3vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.045em] md:gap-6">
+              <h2 id="home-community-title">Every Sunday ride starts with a good cup of coffee.</h2>
+              <p>Every Sunday session ends with a good craft beer!</p>
+            </div>
           </div>
           <Photo className="aspect-[4/5] w-full self-end bg-[#deddd8] object-cover object-[center_58%] sm:max-md:aspect-[4/3] md:col-start-2 md:row-span-2 md:row-start-1" name="home-ride-in-motion" large={1280} sizes="(min-width: 1440px) 565px, (min-width: 768px) 41vw, 92vw" width={1280} height={1920} alt="A group of cyclists riding close together on a tree-lined path" />
           <Photo className="h-auto w-full self-end bg-[#deddd8] md:col-start-1 md:row-start-2" name="home-sunday-ride" large={1600} sizes="(min-width: 1440px) 703px, (min-width: 768px) 51vw, 92vw" width={1600} height={1066} alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
         </div>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-black/15 pt-6 md:mt-10 [&>.arrow-link]:mt-0">
-          <ArrowLink to="/social-rides">Social rides</ArrowLink>
-          <RideInstagramLink />
+        <div className="mt-8 border-t border-black/15 pt-6 md:mt-10">
+          <a className="button-dark max-sm:w-full focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.instagramUrl} target="_blank" rel="noreferrer">
+            Follow our rides on Instagram <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -242,67 +233,6 @@ export function HomePage() {
       <HomeCommunity />
       <HomeContactStrip />
     </>
-  );
-}
-
-export function SocialRidesPage() {
-  return (
-    <div className="mt-[72px] bg-[#f7f6f2]">
-      <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
-        <div className="mx-auto max-w-[1600px] pb-16 pt-20 md:pb-24 md:pt-28">
-          <p className="eyebrow text-[#9a6a23]">+ Community</p>
-          <h1 className="mt-6 text-balance text-[clamp(2.75rem,8vw,8.75rem)] leading-[.98] tracking-[-0.06em] md:mt-10">
-            Social Rides
-          </h1>
-          <div className="mt-8 grid gap-5 border-t border-[rgba(20,20,20,.15)] pt-6 md:mt-12 md:grid-cols-[.9fr_1.1fr] md:gap-10 lg:gap-16">
-            <h2 className="max-w-xl text-balance text-2xl leading-tight tracking-[-0.035em] md:text-4xl">
-              Good routes, good company, beer or coffee after.
-            </h2>
-            <p className="max-w-2xl text-base leading-7 text-[#5a5a5a] md:ml-auto md:text-lg md:leading-8">
-              Once a month or so, we roll out from the workshop for a social ride around Girona, mostly gravel and MTB, with road rides mixed in too. Often we end up at Dos Kiwis Brewing in Rupià or grab coffee back in town. All paces are welcome, and we ride together.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <section aria-labelledby="rides-gallery" className="site-pad py-20 md:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="mb-7 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
-            <h2 id="rides-gallery" className="eyebrow">Out together / Girona</h2>
-            <p className="hidden font-mono text-xs uppercase tracking-[.14em] text-[#5a5a5a] sm:block">Gravel · MTB · Road</p>
-          </div>
-          <div className="grid gap-8 md:grid-cols-[.82fr_1.18fr] md:gap-5">
-            <figure className="aspect-[2/3] overflow-hidden bg-[#deddd8]">
-              <Photo
-                className="h-full w-full object-cover"
-                name="social-gravel-ride" large={1200} sizes="(min-width: 1744px) 648px, (min-width: 768px) 38vw, 92vw"
-                alt="Group gravel ride in motion outside Girona"
-              />
-            </figure>
-            <figure className="aspect-[4/3] self-start overflow-hidden bg-[#deddd8] md:mt-12 lg:mt-28">
-              <Photo
-                className="h-full w-full object-cover"
-                name="social-road-shadow" large={1440} sizes="(min-width: 1744px) 933px, (min-width: 768px) 54vw, 92vw"
-                alt="High-contrast road cycling shadows in black and white"
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="site-pad border-t border-[rgba(20,20,20,.15)] bg-white py-14 md:py-20">
-        <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end lg:gap-16">
-          <div>
-            <p className="eyebrow text-[#9a6a23]">How to join</p>
-            <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Next Ride</h2>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-[#5a5a5a] md:text-base">
-              Dates, routes, and bike setups go out on Instagram ({contact.instagramHandle}) a few days before we roll.
-            </p>
-          </div>
-          <div className="lg:justify-self-end"><RideInstagramLink /></div>
-        </div>
-      </section>
-    </div>
   );
 }
 

@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import { AboutPage, ContactPage, HomePage, SocialRidesPage } from "../pages";
+import { AboutPage, ContactPage, HomePage } from "../pages";
 import { SiteLayout } from "../site";
 import { pageMetadata } from "./page-metadata";
 
@@ -12,11 +12,6 @@ export const router = createBrowserRouter([
         index: true,
         Component: HomePage,
         handle: pageMetadata["/"],
-      },
-      {
-        path: "social-rides",
-        Component: SocialRidesPage,
-        handle: pageMetadata["/social-rides"],
       },
       {
         path: "about",

@@ -3,10 +3,6 @@ export const pageMetadata = {
     title: "BiciWorks Girona | Custom Bikes, Service & Tuning",
     description: "BiciWorks Girona is Rasmus’s bike workshop for custom builds, repairs and fine-tuning. Drop by for a coffee or join a social ride around Girona.",
   },
-  "/social-rides": {
-    title: "Social Rides | BiciWorks Girona",
-    description: "Join BiciWorks for social gravel, mountain bike and road rides around Girona. All paces are welcome; follow Instagram for upcoming rides.",
-  },
   "/about": {
     title: "About Rasmus | BiciWorks Girona",
     description: "Meet Rasmus, a professional bike mechanic since 2013, and read how junior racing in Denmark led to opening the BiciWorks workshop in Girona.",

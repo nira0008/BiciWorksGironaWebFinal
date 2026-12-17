@@ -3,10 +3,6 @@ import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useMatches, useN
 import { workshopContact } from "./contact";
 import blackWordmark from "../public/logos/biciworks/wordmark-black.svg?raw";
 
-const footerLinks = [
-  ["Social Rides", "/social-rides"],
-] as const;
-
 const primaryLinks = [
   ["Home", "/"],
   ["About", "/about"],
@@ -123,7 +119,6 @@ export function Footer() {
           <p className="mt-5 max-w-[260px] text-sm leading-6 text-white/55">Custom Builds, Service &amp; Tuning.<br />{workshopContact.city}, {workshopContact.region}.</p>
         </div>
         <nav className="grid grid-cols-2 gap-x-4 text-sm text-white/70 [&>a]:flex [&>a]:min-h-11 [&>a]:items-center" aria-label="Footer navigation">
-          {footerLinks.map(([label, href]) => <Link className="hover:text-white" to={href} key={href}>{label}</Link>)}
           <Link className="hover:text-white" to="/about">About</Link><Link className="hover:text-white" to="/contact">Contact</Link>
           <a className="break-all hover:text-white" href={workshopContact.instagramUrl} target="_blank" rel="noreferrer">{workshopContact.instagramHandle}</a>
         </nav>
