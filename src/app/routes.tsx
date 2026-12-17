@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import { AboutPage, CustomBikesPage, HomePage, InnerPage, SocialRidesPage, WorkshopServicesPage } from "../pages";
+import { AboutPage, ContactPage, CustomBikesPage, HomePage, SocialRidesPage, WorkshopServicesPage } from "../pages";
 import { SiteLayout } from "../site";
 
 export const router = createBrowserRouter([
@@ -23,6 +23,10 @@ export const router = createBrowserRouter([
       {
         path: "about",
         Component: AboutPage,
+      },
+      {
+        path: "contact",
+        Component: ContactPage,
       },
     ],
   },

@@ -1,62 +1,75 @@
-import { FormEvent, useState } from "react";
 import { Link } from "react-router";
+import { workshopContact as contact } from "./contact";
 
 function ArrowLink({ to, children }: { to: string; children: React.ReactNode }) {
   return <Link className="arrow-link" to={to}>{children}<span aria-hidden="true">→</span></Link>;
 }
 
-function Newsletter() {
-  const [sent, setSent] = useState(false);
-  const submit = (event: FormEvent) => { event.preventDefault(); setSent(true); };
+function RideInstagramLink() {
+  return (
+    <a className="button-dark max-w-full focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.instagramUrl} target="_blank" rel="noreferrer">
+      Follow our rides on Instagram <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
+function HomeCommunity() {
   return (
     <section className="border-y border-black/10 bg-white">
       <div className="site-pad mx-auto grid max-w-[1600px] gap-7 py-12 md:grid-cols-2 md:items-end md:py-16">
         <div>
           <p className="eyebrow">Community / Girona</p>
           <h2 className="mt-4 text-4xl tracking-[-0.045em] md:text-5xl">Ride with us</h2>
-          <p className="mt-4 max-w-xl text-[#5a5a5a]">Join the email list for monthly social ride dates and occasional news from the workshop.</p>
+          <p className="mt-4 max-w-xl text-[#5a5a5a]">Find social ride dates and occasional news from the workshop on Instagram.</p>
         </div>
-        <form className="flex max-w-xl md:ml-auto md:w-full" onSubmit={submit}>
-          <label className="sr-only" htmlFor="email">Email address</label>
-          <input className="min-w-0 flex-1 border-b border-[#141414] bg-transparent px-1 py-4 text-sm outline-none placeholder:text-[#777]" type="email" id="email" placeholder={sent ? "You’re on the list. See you out there." : "Email address"} required disabled={sent} />
-          <button className="border-b border-[#141414] bg-[#141414] px-6 py-4 font-mono text-[10px] uppercase tracking-[0.14em] text-white transition hover:bg-[#e09f3e] disabled:bg-[#e09f3e]" disabled={sent}>{sent ? "Thank you" : "Sign up"}</button>
-        </form>
+        <div className="md:justify-self-end"><RideInstagramLink /></div>
       </div>
     </section>
   );
 }
 
-function Contact() {
+function WorkshopLocation({ variant = "home" }: { variant?: "home" | "about" | "contact" }) {
+  const about = variant === "about";
+  const Heading = variant === "contact" ? "h1" : "h2";
+  const NameHeading = variant === "contact" ? "h2" : "h3";
+  const mapHeight = about ? "min-h-[360px] lg:min-h-[560px]" : "min-h-[340px] lg:min-h-[540px]";
   return (
-    <section id="contact" className="site-pad scroll-mt-24 bg-[#f7f6f2] py-20 md:py-28">
+    <section id={about ? undefined : "contact"} className="site-pad scroll-mt-24 bg-[#f7f6f2] py-20 md:py-28">
       <div className="mx-auto max-w-[1600px]">
-        <div className="mb-9 flex items-end justify-between">
-          <div><p className="eyebrow">Contact / Location</p><h2 className="mt-4 text-4xl tracking-[-0.045em] md:text-6xl">Visit the workshop</h2></div>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[.14em] text-[#777] md:block">Girona old town</span>
+        <div className={`mb-9 flex items-end justify-between ${about ? "border-b border-[rgba(20,20,20,.15)] pb-4" : ""}`}>
+          <div><p className="eyebrow">{about ? "Workshop details" : "Contact"} / Location</p><Heading className="mt-4 text-4xl tracking-[-0.045em] md:text-6xl">Visit the workshop</Heading></div>
+          <span className="hidden font-mono text-[10px] uppercase tracking-[.14em] text-[#777] md:block">{contact.city} old town</span>
         </div>
-        <div className="overflow-hidden rounded-[4px] border border-black/10 bg-white lg:grid lg:grid-cols-2">
-          <div className="min-h-[340px] bg-[#deddd8] lg:min-h-[540px]">
-            <iframe title="Map to BiciWorks Girona" className="h-full min-h-[340px] w-full grayscale-[85%] lg:min-h-[540px]" src="https://maps.google.com/maps?q=Carrer%20Gaspar%20i%20Casal%2C%202%2C%2017001%20Girona&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" />
+        <div className={`border bg-white lg:grid lg:grid-cols-2 ${about ? "border-[rgba(20,20,20,.15)]" : "overflow-hidden rounded-[4px] border-black/10"}`}>
+          <div className={`bg-[#deddd8] ${mapHeight}`}>
+            <iframe title={`Map to ${contact.name}`} className={`h-full w-full grayscale-[85%] ${mapHeight}`} src={contact.mapEmbedUrl} loading="lazy" />
           </div>
-          <div className="flex flex-col justify-between p-7 md:p-12 lg:p-14">
+          <div className={`flex flex-col justify-between p-7 md:p-12 lg:p-14 ${about ? "border-t border-[rgba(20,20,20,.15)] lg:border-l lg:border-t-0" : ""}`}>
             <div>
               <p className="eyebrow text-[#e09f3e]">Open weekdays</p>
-              <h3 className="mt-7 text-3xl tracking-[-0.035em] md:text-4xl">BiciWorks Girona</h3>
+              <NameHeading className="mt-7 text-3xl tracking-[-0.035em] md:text-4xl">{contact.name}</NameHeading>
               <div className="mt-8 grid gap-7 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2">
-                <div><p className="contact-label">Find us</p><p>Carrer Gaspar i Casal, 2<br />17001 Girona, Catalonia</p></div>
-                <div><p className="contact-label">Opening hours</p><p>Mon–Fri: 9:00 – 17:00<br />Sat–Sun: Closed</p></div>
-                <div><p className="contact-label">Call / WhatsApp</p><a className="hover:text-black" href="tel:+34672983785">+34 672 983 785</a></div>
-                <div><p className="contact-label">Email</p><a className="break-all hover:text-black" href="mailto:biciworksgirona@gmail.com">biciworksgirona@gmail.com</a></div>
+                <div><p className="contact-label">Find us</p><p>{contact.street}<br />{contact.postalCode} {contact.city}{!about && `, ${contact.region}`}</p></div>
+                <div><p className="contact-label">Opening hours</p><p>{contact.openingHours.map((hours) => <span className="block" key={hours}>{about ? hours.replace(/–/g, "-") : hours}</span>)}</p></div>
+                <div><p className="contact-label">{about ? "Phone" : "Call"} / WhatsApp</p><a className="hover:text-black" href={contact.phoneHref}>{contact.phoneDisplay}</a></div>
+                <div><p className="contact-label">Email</p><a className="break-all hover:text-black" href={contact.emailHref}>{contact.email}</a></div>
               </div>
             </div>
             <div className="mt-12 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <a className="contact-button" href="https://wa.me/34672983785" target="_blank" rel="noreferrer">WhatsApp</a><a className="contact-button" href="tel:+34672983785">Call</a><a className="contact-button" href="mailto:biciworksgirona@gmail.com">Email</a><a className="contact-button" href="https://maps.google.com/?q=Carrer+Gaspar+i+Casal+2+Girona" target="_blank" rel="noreferrer">Google Maps</a>
+              <a className="contact-button" href={contact.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
+              <a className="contact-button" href={contact.phoneHref}>Call</a>
+              <a className="contact-button" href={contact.emailHref}>Email</a>
+              <a className="contact-button" href={contact.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>
             </div>
           </div>
         </div>
       </div>
     </section>
   );
+}
+
+export function ContactPage() {
+  return <div className="mt-[72px]"><WorkshopLocation variant="contact" /></div>;
 }
 
 export function HomePage() {
@@ -70,7 +83,7 @@ export function HomePage() {
           <h1 className="max-w-[850px] text-[clamp(3.5rem,8vw,8.5rem)] font-medium leading-[.88] tracking-[-0.065em]">Bike workshop<br />in Girona.</h1>
           <div className="mt-8 flex max-w-3xl flex-col gap-7 border-t border-white/30 pt-6 md:flex-row md:items-end md:justify-between">
             <p className="max-w-lg text-base leading-7 text-white/80 md:text-lg">Custom builds, service, and tuning. From quick fixes to full rebuilds, we keep Girona riding.</p>
-            <a href="#contact" className="button-light shrink-0">Contact the workshop <span>↘</span></a>
+            <Link to="/contact" className="button-light shrink-0">Contact the workshop <span>↘</span></Link>
           </div>
         </div>
       </section>
@@ -86,7 +99,7 @@ export function HomePage() {
           </article>
         </div>
       </section>
-      <Newsletter /><Contact />
+      <HomeCommunity /><WorkshopLocation />
     </>
   );
 }
@@ -180,10 +193,10 @@ export function WorkshopServicesPage() {
             <p className="eyebrow text-[#9a6a23]">Workshop contact</p>
             <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Need a hand with your bike?</h2>
             <p className="mt-4 text-sm leading-6 text-[#5a5a5a] md:text-base">
-              Swing by Carrer Gaspar i Casal, 2 or send a message on WhatsApp.
+              Swing by {contact.street} or send a message on WhatsApp.
             </p>
           </div>
-          <a className="button-dark shrink-0" href="https://wa.me/34672983785" target="_blank" rel="noreferrer">
+          <a className="button-dark shrink-0" href={contact.whatsappUrl} target="_blank" rel="noreferrer">
             Message on WhatsApp <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -281,10 +294,10 @@ export function CustomBikesPage() {
             <p className="eyebrow text-[#9a6a23]">Custom build enquiries</p>
             <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Dream build in mind?</h2>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-[#5a5a5a] md:text-base">
-              Swing by Carrer Gaspar i Casal, 2 for a coffee and a chat with Rasmus, or send a WhatsApp to get things started.
+              Swing by {contact.street} for a coffee and a chat with Rasmus, or send a WhatsApp to get things started.
             </p>
           </div>
-          <a className="button-dark shrink-0" href="https://wa.me/34672983785" target="_blank" rel="noreferrer">
+          <a className="button-dark shrink-0" href={contact.whatsappUrl} target="_blank" rel="noreferrer">
             Message on WhatsApp <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -294,13 +307,6 @@ export function CustomBikesPage() {
 }
 
 export function SocialRidesPage() {
-  const [rideSignupComplete, setRideSignupComplete] = useState(false);
-
-  const submitRideSignup = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setRideSignupComplete(true);
-  };
-
   return (
     <div className="mt-[72px] bg-[#f7f6f2]">
       <header className="site-pad border-b border-[rgba(20,20,20,.15)]">
@@ -351,37 +357,10 @@ export function SocialRidesPage() {
             <p className="eyebrow text-[#9a6a23]">How to join</p>
             <h2 className="mt-5 text-3xl tracking-[-0.045em] md:text-5xl">Next Ride</h2>
             <p className="mt-4 max-w-xl text-sm leading-6 text-[#5a5a5a] md:text-base">
-              Dates, routes, and bike setups go out on Instagram (@biciworksgirona) and via email a few days before we roll.
+              Dates, routes, and bike setups go out on Instagram ({contact.instagramHandle}) a few days before we roll.
             </p>
           </div>
-          <div className="flex flex-col gap-3 md:flex-row lg:justify-end">
-            <a
-              className="button-dark shrink-0"
-              href="https://www.instagram.com/biciworksgirona/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Follow @biciworksgirona <span aria-hidden="true">↗</span>
-            </a>
-            <form className="flex min-w-0 flex-1 lg:max-w-xl" onSubmit={submitRideSignup}>
-              <label className="sr-only" htmlFor="ride-email">Email address</label>
-              <input
-                className="min-w-0 flex-1 border border-r-0 border-[#141414] bg-white px-4 py-3 text-sm outline-none placeholder:text-[#777] disabled:text-[#5a5a5a]"
-                id="ride-email"
-                type="email"
-                placeholder={rideSignupComplete ? "You’re on the ride list." : "Email address"}
-                required
-                disabled={rideSignupComplete}
-              />
-              <button
-                className="min-h-12 shrink-0 border border-[#141414] bg-[#141414] px-5 font-mono text-[10px] uppercase tracking-[.1em] text-white transition hover:border-[#e09f3e] hover:bg-[#e09f3e] hover:text-[#141414] disabled:border-[#e09f3e] disabled:bg-[#e09f3e] disabled:text-[#141414]"
-                type="submit"
-                disabled={rideSignupComplete}
-              >
-                {rideSignupComplete ? "Signed up" : "Sign up"}
-              </button>
-            </form>
-          </div>
+          <div className="lg:justify-self-end"><RideInstagramLink /></div>
         </div>
       </section>
     </div>
@@ -414,58 +393,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="site-pad py-20 md:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="mb-9 flex items-end justify-between border-b border-[rgba(20,20,20,.15)] pb-4">
-            <div>
-              <p className="eyebrow">Workshop details / Location</p>
-              <h2 className="mt-4 text-4xl tracking-[-0.045em] md:text-6xl">Visit the workshop</h2>
-            </div>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[.14em] text-[#777] md:block">Girona old town</span>
-          </div>
-
-          <div className="border border-[rgba(20,20,20,.15)] bg-white lg:grid lg:grid-cols-2">
-            <div className="min-h-[360px] bg-[#deddd8] lg:min-h-[560px]">
-              <iframe
-                title="Map to BiciWorks Girona"
-                className="h-full min-h-[360px] w-full grayscale-[85%] lg:min-h-[560px]"
-                src="https://maps.google.com/maps?q=Carrer%20Gaspar%20i%20Casal%2C%202%2C%2017001%20Girona&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                loading="lazy"
-              />
-            </div>
-            <div className="flex flex-col justify-between border-t border-[rgba(20,20,20,.15)] p-7 md:p-12 lg:border-l lg:border-t-0 lg:p-14">
-              <div>
-                <p className="eyebrow text-[#e09f3e]">Open weekdays</p>
-                <h3 className="mt-7 text-3xl tracking-[-0.035em] md:text-4xl">BiciWorks Girona</h3>
-                <div className="mt-8 grid gap-7 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2">
-                  <div>
-                    <p className="contact-label">Find us</p>
-                    <p>Carrer Gaspar i Casal, 2<br />17001 Girona</p>
-                  </div>
-                  <div>
-                    <p className="contact-label">Opening hours</p>
-                    <p>Mon-Fri: 9:00 - 17:00<br />Sat-Sun: Closed</p>
-                  </div>
-                  <div>
-                    <p className="contact-label">Phone / WhatsApp</p>
-                    <a className="hover:text-black" href="tel:+34672983785">+34 672 983 785</a>
-                  </div>
-                  <div>
-                    <p className="contact-label">Email</p>
-                    <a className="break-all hover:text-black" href="mailto:biciworksgirona@gmail.com">biciworksgirona@gmail.com</a>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-12 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <a className="contact-button" href="https://wa.me/34672983785" target="_blank" rel="noreferrer">WhatsApp</a>
-                <a className="contact-button" href="tel:+34672983785">Call</a>
-                <a className="contact-button" href="mailto:biciworksgirona@gmail.com">Email</a>
-                <a className="contact-button" href="https://maps.google.com/?q=Carrer+Gaspar+i+Casal+2+Girona" target="_blank" rel="noreferrer">Google Maps</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <WorkshopLocation variant="about" />
     </div>
   );
 }
@@ -483,7 +411,7 @@ export function InnerPage({ eyebrow, title, intro, image, items }: InnerPageProp
       <section className="site-pad mx-auto grid max-w-[1600px] gap-10 py-20 md:grid-cols-3 md:py-28">
         {items.map(([title, copy], index) => <article className="border-t border-black/20 pt-5" key={title}><p className="font-mono text-[10px] text-[#9a6a23]">0{index + 1}</p><h2 className="mt-8 text-2xl tracking-[-0.03em]">{title}</h2><p className="mt-4 max-w-sm text-sm leading-6 text-[#5a5a5a]">{copy}</p></article>)}
       </section>
-      <section className="site-pad bg-white py-16 md:py-20"><div className="mx-auto flex max-w-[1600px] flex-col gap-6 md:flex-row md:items-center md:justify-between"><h2 className="text-3xl tracking-[-0.04em] md:text-5xl">Start a conversation.</h2><Link className="button-dark" to="/#contact">Contact the workshop <span>→</span></Link></div></section>
+      <section className="site-pad bg-white py-16 md:py-20"><div className="mx-auto flex max-w-[1600px] flex-col gap-6 md:flex-row md:items-center md:justify-between"><h2 className="text-3xl tracking-[-0.04em] md:text-5xl">Start a conversation.</h2><Link className="button-dark" to="/contact">Contact the workshop <span>→</span></Link></div></section>
     </div>
   );
 }
