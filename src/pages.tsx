@@ -207,8 +207,8 @@ export function HomePage() {
             </h1>
             <div className="mt-6 border-t border-white/30 pt-5">
               <p className="max-w-[26rem] text-base leading-7 text-white/90">Come by, tell me what you&apos;ve got in mind and let&apos;s figure it out over a coffee.</p>
-              <a href={contact.phoneHref} className="button-light mt-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Give me a call <span aria-hidden="true">↘</span></a>
               <p className="mt-4 text-sm leading-6 text-white/90">Or better yet, <Link to="/contact" className="underline decoration-white/60 underline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">swing by the workshop</Link>. Coffee&apos;s always on.</p>
+              <a href={contact.phoneHref} className="button-light mt-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Give me a call <span aria-hidden="true">↘</span></a>
             </div>
           </div>
         </div>
