@@ -85,28 +85,7 @@ export function ContactPage() {
         </div>
       </header>
 
-      <section aria-labelledby="contact-details-title" className="site-pad bg-white py-12 md:py-16">
-        <div className="mx-auto max-w-[1280px]">
-            <h2 id="contact-details-title" className="text-3xl tracking-[-0.035em] md:text-4xl">Drop by or reach out</h2>
-            <p className="mt-4 max-w-xl text-base leading-7 text-[#5a5a5a]">
-              Rain or shine, I&apos;m in the shop from 9–5. Coffee&apos;s on, so swing by for a chat. Not in Girona? Give me a call or drop me a message on WhatsApp.
-            </p>
-            <dl className="mt-8 grid gap-6 border-t border-black/15 pt-6 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2 lg:grid-cols-4">
-              <div><dt className="contact-label text-sm">Find us</dt><dd>{contact.name}<br />{contact.street}<br />{contact.postalCode} {contact.city}, {contact.region}</dd></div>
-              <div><dt className="contact-label text-sm">Opening hours</dt><dd>{contact.openingHours.map((hours) => <span className="block" key={hours}>{hours}</span>)}</dd></div>
-              <div><dt className="contact-label text-sm">Phone</dt><dd><a className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={contact.phoneHref}>{contact.phoneDisplay}</a></dd></div>
-              <div><dt className="contact-label text-sm">Email</dt><dd><a className="inline-flex min-h-11 max-w-full items-center underline-offset-4 hover:underline" href={contact.emailHref}><span className="wrap-anywhere">{contact.email}</span></a></dd></div>
-            </dl>
-            <div className="mt-8 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4">
-              <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.phoneHref}>Call</a>
-              <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
-              <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.emailHref}>Email</a>
-              <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>
-            </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="contact-map-title" className="site-pad border-t border-black/15 py-12 md:py-16">
+      <section aria-labelledby="contact-map-title" className="site-pad py-12 md:py-16">
         <div className="mx-auto max-w-[1280px]">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4">
             <h2 id="contact-map-title" className="text-2xl tracking-[-0.035em] md:text-3xl">Find the workshop</h2>

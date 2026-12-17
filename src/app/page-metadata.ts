@@ -8,7 +8,7 @@ export const pageMetadata = {
     description: "Meet Rasmus, a professional bike mechanic since 2013, and read how junior racing in Denmark led to opening the BiciWorks workshop in Girona.",
   },
   "/contact": {
-    title: "Contact & Opening Hours | BiciWorks Girona",
-    description: "Find BiciWorks Girona at Carrer Gaspar i Casal, 2. Check opening hours, get directions, or reach the workshop by phone, email or WhatsApp.",
+    title: "Contact & Directions | BiciWorks Girona",
+    description: "Find the BiciWorks workshop on the map and get directions to Carrer Gaspar i Casal, 2, Girona.",
   },
 };
