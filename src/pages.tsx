@@ -1,4 +1,3 @@
-import type { FormEvent } from "react";
 import { Link } from "react-router";
 import { workshopContact as contact } from "./contact";
 
@@ -74,34 +73,6 @@ function HomeContactStrip() {
   );
 }
 
-const enquiryFields = [
-  { name: "name", label: "Name", maxLength: 100 },
-  { name: "riding-style", label: "Riding style", maxLength: 100 },
-  { name: "message", label: "What can I help you with?", maxLength: 1500 },
-] as const;
-
-const enquiryFieldClass = "min-h-12 w-full border border-black/40 bg-white px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-2";
-
-function openWhatsApp(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const data = new FormData(form);
-  const values = enquiryFields.map(({ name }) => String(data.get(name) ?? "").trim());
-  const missing = values.findIndex((value) => !value);
-  if (missing !== -1) {
-    const field = form.elements.namedItem(enquiryFields[missing].name);
-    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
-      field.setCustomValidity("Please fill in this field.");
-      field.focus();
-      field.reportValidity();
-    }
-    return;
-  }
-  const [name, ridingStyle, message] = values;
-  const draft = `Hi Rasmus,\n\nName: ${name}\nRiding style: ${ridingStyle}\n\nWhat can I help you with?\n${message}`;
-  window.open(`${contact.whatsappUrl}?text=${encodeURIComponent(draft)}`, "_blank", "noopener,noreferrer");
-}
-
 export function ContactPage() {
   return (
     <div className="mt-[72px] bg-[#f7f6f2]">
@@ -114,56 +85,26 @@ export function ContactPage() {
         </div>
       </header>
 
-      <div className="site-pad bg-white">
-        <div className="mx-auto grid max-w-[1280px] divide-y divide-black/15 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-          <section aria-labelledby="contact-details-title" className="min-w-0 py-12 md:py-16 lg:pr-12">
+      <section aria-labelledby="contact-details-title" className="site-pad bg-white py-12 md:py-16">
+        <div className="mx-auto max-w-[1280px]">
             <h2 id="contact-details-title" className="text-3xl tracking-[-0.035em] md:text-4xl">Drop by or reach out</h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-[#5a5a5a]">
               Rain or shine, I&apos;m in the shop from 9–5. Coffee&apos;s on, so swing by for a chat. Not in Girona? Give me a call or drop me a message on WhatsApp.
             </p>
-            <dl className="mt-8 grid gap-6 border-t border-black/15 pt-6 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2">
+            <dl className="mt-8 grid gap-6 border-t border-black/15 pt-6 text-sm leading-6 text-[#5a5a5a] sm:grid-cols-2 lg:grid-cols-4">
               <div><dt className="contact-label text-sm">Find us</dt><dd>{contact.name}<br />{contact.street}<br />{contact.postalCode} {contact.city}, {contact.region}</dd></div>
               <div><dt className="contact-label text-sm">Opening hours</dt><dd>{contact.openingHours.map((hours) => <span className="block" key={hours}>{hours}</span>)}</dd></div>
               <div><dt className="contact-label text-sm">Phone</dt><dd><a className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={contact.phoneHref}>{contact.phoneDisplay}</a></dd></div>
               <div><dt className="contact-label text-sm">Email</dt><dd><a className="inline-flex min-h-11 max-w-full items-center underline-offset-4 hover:underline" href={contact.emailHref}><span className="wrap-anywhere">{contact.email}</span></a></dd></div>
             </dl>
-            <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="mt-8 grid max-w-2xl grid-cols-2 gap-2 sm:grid-cols-4">
               <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.phoneHref}>Call</a>
               <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
               <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.emailHref}>Email</a>
               <a className="contact-button text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>
             </div>
-          </section>
-
-          <section aria-labelledby="contact-enquiry-title" className="min-w-0 py-12 md:py-16 lg:pl-12">
-            <h2 id="contact-enquiry-title" className="text-3xl tracking-[-0.035em] md:text-4xl">Send a message</h2>
-            <p className="mt-4 max-w-xl text-base leading-7 text-[#5a5a5a]">
-              Tell me a little about what you&apos;re looking for, what kind of riding you do or what you&apos;ve got in mind. We can take it from there and figure things out together. I love talking bikes, sharing ideas and finding solutions to whatever comes through the workshop door.
-            </p>
-            <form className="mt-8 grid gap-5 sm:grid-cols-2" onSubmit={openWhatsApp}>
-              {enquiryFields.map(({ name, label, maxLength }) => {
-                const long = name === "message";
-                const id = `enquiry-${name}`;
-                const clearError = (event: FormEvent<HTMLInputElement | HTMLTextAreaElement>) => event.currentTarget.setCustomValidity("");
-                return (
-                  <div className={long ? "min-w-0 sm:col-span-2" : "min-w-0"} key={name}>
-                    <label className="mb-2 block font-mono text-sm" htmlFor={id}>{label}</label>
-                    {long
-                      ? <textarea className={`${enquiryFieldClass} block min-h-32 resize-y`} id={id} name={name} required maxLength={maxLength} onInput={clearError} />
-                      : <input className={enquiryFieldClass} id={id} name={name} type="text" enterKeyHint="next" autoComplete={name === "name" ? "name" : undefined} required maxLength={maxLength} onInput={clearError} />}
-                  </div>
-                );
-              })}
-              <div className="sm:col-span-2">
-                <button className="button-dark max-w-full text-sm focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:w-full" type="submit" aria-describedby="whatsapp-note">
-                  Open in WhatsApp <span aria-hidden="true">↗</span>
-                </button>
-                <p id="whatsapp-note" className="mt-3 text-sm leading-6 text-[#5a5a5a]">You&apos;ll review and send your message in WhatsApp. Nothing is sent from this site.</p>
-              </div>
-            </form>
-          </section>
         </div>
-      </div>
+      </section>
 
       <section aria-labelledby="contact-map-title" className="site-pad border-t border-black/15 py-12 md:py-16">
         <div className="mx-auto max-w-[1280px]">
