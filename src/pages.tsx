@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { workshopContact as contact } from "./contact";
 
 function ArrowLink({ to, children }: { to: string; children: React.ReactNode }) {
-  return <Link className="arrow-link" to={to}>{children}<span aria-hidden="true">→</span></Link>;
+  return <Link className="arrow-link min-h-11 text-sm focus-visible:outline-2 focus-visible:outline-offset-2" to={to}>{children}<span aria-hidden="true">→</span></Link>;
 }
 
 function RideInstagramLink() {
@@ -15,14 +15,41 @@ function RideInstagramLink() {
 
 function HomeCommunity() {
   return (
-    <section className="border-y border-black/10 bg-white">
-      <div className="site-pad mx-auto grid max-w-[1600px] gap-7 py-12 md:grid-cols-2 md:items-end md:py-16">
-        <div>
-          <p className="eyebrow">Community / Girona</p>
-          <h2 className="mt-4 text-4xl tracking-[-0.045em] md:text-5xl">Ride with us</h2>
-          <p className="mt-4 max-w-xl text-[#5a5a5a]">Find social ride dates and occasional news from the workshop on Instagram.</p>
+    <section aria-labelledby="home-community-title" className="site-pad border-y border-black/10 bg-white py-16 md:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <p className="eyebrow mb-5">Community / {contact.city}</p>
+        <img className="h-auto w-full bg-[#deddd8]" src="/images/home-sunday-ride.webp" width={2048} height={1365} loading="lazy" decoding="async" alt="A group of cyclists sharing food and drinks outdoors after a Sunday ride" />
+        <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 lg:items-end">
+          <div>
+            <h2 id="home-community-title" className="text-3xl leading-tight tracking-[-0.04em] md:text-4xl">Every Sunday ride starts with a good cup of coffee.</h2>
+            <p className="mt-3 font-display text-3xl font-medium leading-tight tracking-[-0.04em] md:text-4xl">Every Sunday session ends with a good craft beer!</p>
+          </div>
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-3 md:justify-self-end">
+            <ArrowLink to="/social-rides">Social rides</ArrowLink>
+            <RideInstagramLink />
+          </div>
         </div>
-        <div className="md:justify-self-end"><RideInstagramLink /></div>
+      </div>
+    </section>
+  );
+}
+
+function HomeContactStrip() {
+  return (
+    <section id="contact" aria-labelledby="home-contact-title" className="site-pad scroll-mt-24 bg-[#f7f6f2] py-8 md:py-10">
+      <div className="mx-auto grid max-w-[1600px] gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-center">
+        <div>
+          <h2 id="home-contact-title" className="eyebrow">Find us</h2>
+          <p className="mt-2 text-sm leading-6 text-[#5a5a5a]">{contact.street}<br />{contact.postalCode} {contact.city}</p>
+        </div>
+        <div>
+          <p className="eyebrow">Opening hours</p>
+          <p className="mt-2 text-sm leading-6 text-[#5a5a5a]">{contact.openingHours.map((hours) => <span className="block" key={hours}>{hours}</span>)}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:col-span-2 sm:max-w-xs lg:col-span-1">
+          <a className="contact-button min-w-24 text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.phoneHref}>Call</a>
+          <a className="contact-button min-w-24 text-sm focus-visible:outline-2 focus-visible:outline-offset-2" href={contact.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
+        </div>
       </div>
     </section>
   );
@@ -101,19 +128,31 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="site-pad bg-[#f7f6f2] py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-2 md:gap-5">
-          <article>
-            <div className="image-frame aspect-[3/2] overflow-hidden rounded-[4px] bg-[#ddd]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/biciworks-argonaut-29.jpg" alt="Mechanic seen through the BiciWorks workshop window lettering" /></div>
-            <div className="mt-6 grid gap-4 xl:grid-cols-[1fr_1.1fr]"><h2 className="text-3xl tracking-[-0.04em] md:text-4xl">Custom Builds</h2><div><p className="text-sm leading-6 text-[#5a5a5a]">Have a dream build in mind? We put together one-of-a-kind road, gravel, and MTB setups from the frame up.</p><ArrowLink to="/custom-bikes">Explore custom builds</ArrowLink></div></div>
-          </article>
-          <article className="md:pt-24">
-            <div className="image-frame aspect-[3/2] overflow-hidden rounded-[4px] bg-[#222]"><img className="h-full w-full object-cover transition duration-700 hover:scale-[1.015]" src="/images/workshop-motion.jpg" alt="Bike and mechanic moving through the workshop in black and white" /></div>
-            <div className="mt-6 grid gap-4 xl:grid-cols-[1fr_1.1fr]"><h2 className="text-3xl tracking-[-0.04em] md:text-4xl">Service &amp; Tuning</h2><div><p className="text-sm leading-6 text-[#5a5a5a]">Quick fixes, full overhauls, custom wheel building, and travel prep across all disciplines.</p><ArrowLink to="/workshop-services">Workshop services</ArrowLink></div></div>
-          </article>
+      <section aria-labelledby="home-builds-title" className="relative bg-[#f7f6f2]">
+        <img className="block aspect-[3/2] w-full bg-[#deddd8] object-cover md:absolute md:inset-0 md:h-full md:object-[center_55%]" src="/images/biciworks-argonaut-27.jpg" width={3000} height={2000} loading="lazy" decoding="async" alt="Rasmus working on a custom Argonaut bike in the BiciWorks workshop" />
+        <div className="site-pad relative mx-auto flex max-w-[1600px] items-center py-12 md:min-h-[clamp(28rem,48vw,48rem)] md:py-16">
+          <div className="max-w-sm md:w-[26vw]">
+            <p className="eyebrow">Custom Builds</p>
+            <h2 id="home-builds-title" className="mt-4 text-balance text-3xl leading-tight tracking-[-0.04em] lg:text-4xl xl:text-5xl">Every custom build starts with a good cup of coffee.</h2>
+            <div className="mt-2 flex flex-col items-start">
+              <ArrowLink to="/custom-bikes">Explore custom builds</ArrowLink>
+              <Link to="/workshop-services" className="inline-flex min-h-11 items-center text-sm text-[#141414] underline decoration-black/30 underline-offset-4 hover:decoration-black focus-visible:outline-2 focus-visible:outline-offset-2">Workshop Services <span className="ml-2" aria-hidden="true">→</span></Link>
+            </div>
+          </div>
         </div>
       </section>
-      <HomeCommunity /><WorkshopLocation />
+      <section aria-labelledby="home-rasmus-title" className="site-pad border-t border-black/10 bg-[#f7f6f2] py-16 md:py-24">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-8 md:grid-cols-2 lg:gap-16">
+          <img className="aspect-[3/2] w-full bg-[#222] object-cover" src="/images/biciworks-brake-service.jpg" width={4944} height={3296} loading="lazy" decoding="async" alt="Black-and-white motion photograph of Rasmus working beside a bike in the workshop" />
+          <div>
+            <h2 id="home-rasmus-title" className="text-4xl tracking-[-0.045em] md:text-5xl">Meet Rasmus</h2>
+            <p className="mt-4 text-base leading-7 text-[#5a5a5a]">Professional mechanic since 2013. Danish roots, Girona workshop.</p>
+            <ArrowLink to="/about">Read my story</ArrowLink>
+          </div>
+        </div>
+      </section>
+      <HomeCommunity />
+      <HomeContactStrip />
     </>
   );
 }
